@@ -1,0 +1,148 @@
+@font-face {
+  font-family: "Wish Swash";
+  src: url("fonts/wish-swash.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --serif: "Wish Swash", "Bodoni 72", "Baskerville", "Iowan Old Style", Georgia, serif;
+  --small: "Optima", "Candara", "PingFang SC", sans-serif;
+}
+body { font-family: var(--small); }
+.wish-word { display: inline-block; white-space: nowrap; }
+.wish-letter {
+  --letter-fill: #e3b0bf;
+  display: inline-block;
+  position: relative;
+  font-family: "Wish Swash", Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--letter-fill);
+  background: radial-gradient(circle, #fff9f3 0 .7px, transparent .85px) 0 0 / 4px 4px, var(--letter-fill);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .65px #70505d;
+  transform: translateY(var(--letter-rise, 0)) rotate(var(--letter-tilt, 0deg));
+  filter: drop-shadow(.5px 1px 0 #fff9f3);
+}
+.wish-letter:nth-child(5n + 1) { --letter-fill: #e4b0c0; --letter-tilt: -4deg; }
+.wish-letter:nth-child(5n + 2) { --letter-fill: #aabfd1; --letter-rise: .045em; --letter-tilt: 3deg; }
+.wish-letter:nth-child(5n + 3) { --letter-fill: #f7eadb; --letter-rise: -.035em; }
+.wish-letter:nth-child(5n + 4) { --letter-fill: #956276; --letter-tilt: -3deg; }
+.wish-letter:nth-child(5n) { --letter-fill: #d9a4b7; --letter-rise: .025em; --letter-tilt: 4deg; }
+.brand { font: 400 24px/1.3 var(--serif); letter-spacing: -.6px; }
+.page:not([data-chapter]) .brand {
+  font-family: "Bodoni 72", "Baskerville", "Iowan Old Style", Georgia, serif;
+}
+.brand .wish-letter { -webkit-text-stroke: .35px #6f5663; background-size: 3px 3px; }
+.previous-step { font-size: 14px; }
+.next-step span { font-size: 15px; }
+.replay { font-size: 14px; }
+.ritual-title {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.3;
+  letter-spacing: -1px;
+  padding: 3px 0;
+}
+.ritual-heading h2, .story-heading h2 {
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(27px, 2.6vw, 36px);
+  letter-spacing: .035em;
+  line-height: 1.35;
+}
+.ritual-heading { top: 73px; }
+.ritual-heading h2 { margin-top: 10px; }
+.ritual-note { font: 18px/1.65 var(--small); letter-spacing: .035em; }
+.ritual-caption { bottom: max(74px, env(safe-area-inset-bottom)); }
+.ritual-visual { inset: 145px 40px 195px; }
+.birthday-ritual[data-layout="keepsake"] .ritual-visual { inset: 145px 24px 185px; }
+.birthday-ritual[data-layout="keepsake"] .ritual-title { font-size: clamp(36px, 4vw, 56px); }
+.birthday-ritual[data-layout="keepsake"] .ritual-note { max-width: 610px; }
+.wish-again, .ritual-action { font: 16px/1.4 var(--small); letter-spacing: .04em; }
+.story-heading p { font: 16px/1.65 var(--small); letter-spacing: .025em; }
+.booth-intro h2 { font-family: var(--serif); font-style: normal; }
+.booth-intro p { font: 16px/1.5 var(--small); }
+.letter-scene { container-type: inline-size; }
+.wish-love {
+  height: auto; text-align: center; white-space: nowrap;
+  font: 400 clamp(23px, 8.3cqw, 62px)/1.4 var(--serif);
+  letter-spacing: -.02em;
+}
+/* The photo keeps its own proportions; the text occupies the adjacent column. */
+@media (min-width: 701px) and (max-width: 1099px) and (min-height: 501px) {
+  .birthday-ritual[data-layout="keepsake"] .ritual-heading {
+    left: 24px; right: auto; top: 66px; text-align: left;
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-heading h2 { font-size: 26px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-visual { inset: 125px 31% 60px 14px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-caption {
+    left: auto; right: 18px; width: 27%; top: 50%; bottom: auto; transform: translateY(-40%);
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-title { font-size: 34px; line-height: 1.4; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-note { font-size: 17px; }
+}
+@media (min-width: 1100px) and (min-height: 650px) {
+  .birthday-ritual[data-layout="keepsake"] .ritual-heading {
+    left: 40px; right: auto; top: 72px; text-align: left;
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-heading h2 { font-size: 30px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-visual {
+    inset: 130px 380px 56px 26px;
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-caption {
+    left: auto; right: 28px; width: 320px; top: 50%; bottom: auto; transform: translateY(-42%);
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-title {
+    font-size: 49px; line-height: 1.4; letter-spacing: -.9px;
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-note { font-size: 20px; }
+}
+@media (max-width: 700px) {
+  .brand { font-size: 20px; }
+  .ritual-heading { top: 68px; left: 14px; right: 14px; }
+  .ritual-heading h2, .story-heading h2 { font-size: 26px; margin-top: 6px; }
+  .ritual-visual { inset: 120px 12px 185px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-visual { inset: 116px 10px 190px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-caption { bottom: max(76px, env(safe-area-inset-bottom)); }
+  .birthday-ritual[data-layout="keepsake"] .ritual-title { font-size: 36px; line-height: 1.3; margin: 3px 0 5px; }
+  .ritual-note, .birthday-ritual[data-layout="keepsake"] .ritual-note { font-size: 17px; max-width: 355px; }
+  .story-heading p { font-size: 14px; }
+  .booth-intro h2 { font-size: 28px; }
+  .booth-intro p { font-size: 14px; }
+}
+@media (max-height: 680px) and (max-aspect-ratio: 1/1) {
+  .ritual-heading { top: 56px; }
+  .ritual-heading h2 { font-size: 24px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-visual { top: 100px; bottom: 165px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-title { font-size: 30px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-caption { bottom: 66px; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .brand { font-size: 18px; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-visual {
+    top: 68px; left: 10px; right: 32%; bottom: 15px;
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-caption {
+    left: auto; right: 14px; width: 29%; top: 50%; bottom: auto; transform: translateY(-35%);
+  }
+  .birthday-ritual[data-layout="keepsake"] .ritual-title { font-size: 29px; line-height: 1.3; }
+  .birthday-ritual[data-layout="keepsake"] .ritual-note { font-size: 15px; line-height: 1.5; }
+  .birthday-ritual[data-composition="heads"] .ritual-canvas { width: 1200px; }
+  .birthday-ritual:is([data-composition="heads"], [data-state="childhood-revealing"]) .childhood-head { top: 0; width: 250px; height: 300px; }
+  .birthday-ritual:is([data-composition="heads"], [data-state="childhood-revealing"]) .childhood-girl { left: 550px; }
+  .birthday-ritual:is([data-composition="heads"], [data-state="childhood-revealing"]) .childhood-boy { left: 880px; }
+  .birthday-ritual[data-composition="heads"] .childhood-heart { left: 790px; top: 20px; }
+  .birthday-ritual[data-composition="heads"] .cake-sticker,
+  .birthday-ritual[data-state="childhood-revealing"] .cake-sticker {
+    left: 110px; top: 170px; width: 380px; height: 380px;
+  }
+  .wish-again, .ritual-action { font-size: 14px; }
+  .story-heading h2 { font-size: 24px; }
+  .story-heading p { font-size: 13px; }
+}

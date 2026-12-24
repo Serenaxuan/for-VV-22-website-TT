@@ -1,0 +1,78 @@
+/* Little notes tucked into the same blue room and paper memories. */
+.origin-note {
+  position: absolute; z-index: 8; width: 280px; padding: 17px 23px 15px;
+  background: #fff9ed; border: 1px solid #d6c7b8; color: #735a64;
+  box-shadow: 3px 8px 16px #52647722; text-align: center; transform: rotate(-3deg);
+  clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 97%, 96% 100%, 92% 97%, 88% 100%, 84% 97%, 80% 100%, 76% 97%, 72% 100%, 68% 97%, 64% 100%, 60% 97%, 56% 100%, 52% 97%, 48% 100%, 44% 97%, 40% 100%, 36% 97%, 32% 100%, 28% 97%, 24% 100%, 20% 97%, 16% 100%, 12% 97%, 8% 100%, 4% 97%, 0 100%);
+}
+.origin-note[hidden] { display: none; }
+.origin-note-date { display: block; padding-bottom: 9px; border-bottom: 1px dashed #c6aaa9; color: #8c7580; font: 8px/1.4 var(--small); letter-spacing: 1.6px; }
+.origin-note-date i { padding: 0 9px; font-style: normal; color: #aa7587; }
+.origin-note p { margin: 11px 0 8px; font: 16px/1.9 var(--serif); letter-spacing: 1px; }
+.origin-note-signature { color: #9d7c87; font: italic 11px/1.4 var(--serif); }
+.birthday-ritual:is([data-state="origin-note-dropping"], [data-state="origin-note"]) .ritual-title { font-size: 30px; }
+.birthday-ritual[data-state="origin-note-dropping"] #ritual-continue[hidden] { display: flex; visibility: hidden; pointer-events: none; }
+.horizontal-roll .film-story-paper {
+  position: absolute; z-index: 2; inset: 18% 5% 19%; width: 90%; padding: 7px 8px 5px;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
+  border: 1px solid #d5c4ac; border-radius: 0; background: #fff7e7; color: #775766;
+  transform: rotate(-3deg); cursor: pointer; box-shadow: 1px 2px 5px #0003;
+}
+.film-story-title { font: 9px/1.5 var(--serif); letter-spacing: .4px; flex: none; }
+.film-story-body { display: block; min-height: 25px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 10px/1.6 var(--serif); text-align: left; margin: 3px 0; }
+.film-story-body[data-empty="true"] { background: repeating-linear-gradient(transparent 0 11px, #bfaab766 11px 12px); }
+.film-story-sign { font: italic 8px/1.2 var(--serif); color: #a07e87; flex: none; }
+.film-story-cell.is-reading .film-story-paper { border-color: #b18491; background-color: #fff9ed; }
+.film-story-paper:focus-visible { outline: 1px solid #a16c7b; outline-offset: 2px; }
+.decision-memory, .decision-answer { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.decision-memory .decision-kicker, .decision-memory .decision-hint { display: block; }
+.choice-game { width: 100%; margin: 0 0 19px; padding: 15px 5px 13px; border-top: 1px dashed #cbb5b6; border-bottom: 1px dashed #cbb5b6; }
+.choice-game[hidden], .choice-game [hidden] { display: none; }
+.choice-kicker { font: 7px/1.4 var(--small); letter-spacing: 1.4px; color: #9b8490; }
+#choice-question { margin: 10px 0 5px; font: 17px/1.7 var(--serif); color: #81556c; }
+.choice-result { margin: 12px 0 0; font: 17px/1.8 var(--serif); color: #975d73; }
+.choice-game .story-text-button { font-size: 10px; }
+.choice-preferred { margin: 14px auto 0; display: flex; align-items: center; gap: 15px; justify-content: center; }
+.choice-preferred .story-photo { width: 86px; height: 100px; flex: none; transform: rotate(-4deg); position: relative; }
+.choice-preferred .story-photo-caption { font-size: 6px; }
+.choice-preferred > span:last-child { max-width: 125px; font: 12px/1.8 var(--serif); color: #8c697a; }
+.decision-answer .story-button:disabled { opacity: .4; cursor: default; }
+.film-decision { align-items: safe center; }
+@media (min-width: 701px) {
+  .decision-paper { width: min(100%, 710px); display: grid; grid-template-columns: 1fr 1fr; gap: 34px; padding: 28px 34px; }
+  .decision-answer { align-self: center; }
+}
+@media (max-width: 700px) {
+  .origin-note { width: min(265px, calc(100vw - 40px)); padding: 14px 19px 13px; }
+  .origin-note p { font-size: 15px; line-height: 1.9; margin: 9px 0 6px; }
+  .film-decision { padding: 20px 17px 76px; place-items: start center; }
+  .decision-paper { padding: 25px 18px 23px; max-width: 360px; }
+  .decision-memory .selected-card { width: 185px; }
+  .decision-memory .selected-card-back { padding: 18px 14px; }
+  .decision-memory .reverse-note { font-size: 12px; line-height: 1.85; }
+  .decision-memory .reverse-signature { font-size: 12px; margin-top: 12px; }
+  .decision-memory .decision-kicker { margin-bottom: 12px; }
+  .decision-memory .decision-hint { margin: 10px 0 12px; }
+  .choice-game { padding-top: 11px; margin-bottom: 15px; }
+  .horizontal-roll .film-story-paper { padding: 5px 6px 4px; }
+  .film-story-title { font-size: 8px; }
+  .film-story-body { font-size: 9px; min-height: 20px; }
+  .film-story-sign { font-size: 7px; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .origin-note { width: 240px; padding: 10px 17px; }
+  .origin-note-date { padding-bottom: 5px; font-size: 7px; }
+  .origin-note p { font-size: 13px; line-height: 1.65; margin: 6px 0; }
+  .origin-note-signature { font-size: 9px; }
+  .film-decision { inset: 48px 0 0; place-items: start center; padding-top: 16px; }
+  .decision-paper { gap: 24px; padding: 20px 27px; }
+  .decision-memory .selected-card { width: 150px; }
+  .decision-memory .selected-card-back { padding: 14px 12px; }
+  .decision-memory .reverse-note { font-size: 10.5px; line-height: 1.8; }
+  .decision-memory .reverse-signature { font-size: 11px; margin-top: 8px; }
+  .decision-memory .decision-kicker { margin-bottom: 8px; }
+  .decision-memory .decision-hint { margin: 8px 0 0; }
+  .choice-game { padding: 8px 0; margin-bottom: 10px; }
+  #choice-question, .choice-result { font-size: 15px; }
+  .choice-preferred .story-photo { width: 58px; height: 65px; }
+}

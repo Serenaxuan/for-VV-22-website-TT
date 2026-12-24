@@ -1,0 +1,134 @@
+/* A single perspective scene. Each screen keeps its original depth. */
+.memory-story[data-view="travel"] { background: #fff; }
+.memory-story[data-view="travel"] > .story-paper { display: none; }
+.travel-chapter {
+  inset: 0; display: block; padding: 0; overflow: hidden; background: #fff;
+  touch-action: pan-x; overscroll-behavior: none;
+}
+.travel-chapter > .story-heading {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.travel-chapter > .story-footer { display: none; }
+.travel-desktop {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0;
+  margin: 0; padding: 0; border: 0; overflow: visible;
+}
+.travel-folders {
+  position: absolute; inset: 0; display: block; padding: 0; margin: 0;
+  perspective: 1500px; perspective-origin: 50% 51.5%;
+  transform-style: preserve-3d;
+}
+.travel-stop {
+  --screen-bar: 28px;
+  position: absolute; top: 51.5%; left: 50%; display: block;
+  width: min(700px, 54vw, 70svh); min-height: 0; padding: 0; margin: 0;
+  transform-style: preserve-3d; transform-origin: 50% 50%;
+  will-change: transform;
+}
+.travel-folder, .travel-screen-preview {
+  display: block; position: relative; width: 100%; margin: 0; padding: 0;
+  aspect-ratio: 4 / 3; border: 1px solid #e7e8e9; border-radius: 10px;
+  background: #fff; color: #8f9599; text-align: left;
+  transform-style: preserve-3d; touch-action: pan-x;
+  box-shadow: 0 20px 45px #27364409, 0 3px 10px #27364404;
+}
+.travel-folder::before, .travel-screen-preview::before {
+  content: ""; position: absolute; inset: -1px; border-radius: 10px;
+  background: #e5e6e7; border: 1px solid #e0e2e3;
+  transform: translateZ(-4px); pointer-events: none;
+}
+.screen-edge { position: absolute; display: block; background: #dfe2e3; pointer-events: none; }
+.screen-edge-bottom { left: 3px; right: 3px; top: 100%; height: 4px; transform-origin: top; transform: rotateX(-90deg); }
+.screen-edge-right { left: 100%; top: 5px; bottom: 4px; width: 4px; transform-origin: left; transform: rotateY(90deg); }
+.screen-chrome {
+  position: absolute; inset: 0 0 auto;
+  display: flex; align-items: center; gap: 16px; height: var(--screen-bar); padding: 0 14px;
+  border-bottom: 1px solid #e9e9ea; border-radius: 10px 10px 0 0;
+  background: #fdfdfd; font: 9px/1 var(--small); letter-spacing: 2px;
+}
+.screen-dots { display: inline-flex; gap: 5px; }
+.screen-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; background: #ec9b9e; }
+.screen-dots i:nth-child(2) { background: #ead38b; }
+.screen-dots i:nth-child(3) { background: #93c7b4; }
+.screen-chrome > b { margin-left: auto; font-weight: 400; color: #a3aaae; }
+.screen-content {
+  position: absolute; inset: var(--screen-bar) 0 0; display: flex;
+  align-items: center; justify-content: center;
+  overflow: hidden; border-radius: 0 0 9px 9px; background: #fff;
+}
+.screen-preview { pointer-events: none; }
+.screen-preview .travel-poster { opacity: .75; filter: saturate(.65); }
+.travel-poster {
+  display: block; position: relative; width: 100%; height: 100%; aspect-ratio: auto;
+  border-radius: 0; overflow: hidden;
+  box-shadow: none; background: #fff; isolation: auto; transition: none;
+}
+.travel-poster > img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  transform: none; transition: none;
+}
+.travel-stop .poster-paper {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  overflow: hidden; filter: none; transform: none; transition: none;
+}
+.travel-folder:hover :is(.travel-poster, .poster-paper, .travel-poster > img) {
+  transform: none; box-shadow: none;
+}
+.travel-folder:focus-visible { outline: 1px solid #919ca4; outline-offset: 5px; }
+.travel-caption, .poster-edition { display: none; }
+.travel-stack-meta {
+  position: absolute; z-index: 2; top: 94px; left: 6vw;
+  display: flex; flex-direction: column; gap: 9px;
+  color: #8c9297; font: 9px/1.4 var(--small); letter-spacing: 1.8px;
+  pointer-events: none;
+}
+.travel-stack-meta span + span { font-size: 8px; color: #a7adb1; letter-spacing: 1.3px; }
+.travel-grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .045; pointer-events: none; }
+.travel-actions {
+  position: absolute; z-index: 20; top: 51.5%; right: 4vw;
+  transform: translateY(-50%); width: min(178px, 18vw);
+  display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  color: #59646d; text-align: center;
+}
+.travel-open-details { font: 11px/1.5 var(--small); letter-spacing: .4px; }
+.travel-open-album {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 48px; padding: 12px 9px;
+  border: 1px solid #2c3942; border-radius: 4px; background: #2c3942; color: #fff;
+  font: 12px/1.5 var(--small); letter-spacing: .3px; cursor: pointer;
+  touch-action: manipulation; transition: background .18s, opacity .18s;
+}
+.travel-open-album i { font-size: 16px; font-style: normal; }
+.travel-open-album:hover:not(:disabled) { background: #42535f; }
+.travel-open-album:disabled { opacity: .5; cursor: default; }
+.travel-open-album:focus-visible { outline: 2px solid #536f89; outline-offset: 4px; }
+.travel-scroll-cue {
+  position: static; display: block; width: auto; max-width: none; transform: none;
+  color: #76818a; font: 10px/1.7 var(--small); letter-spacing: .1px; pointer-events: none;
+}
+.memory-story[data-travel-mode="album"] :is(.travel-stack-meta, .travel-actions) { visibility: hidden; }
+.memory-story[data-view="travel"] .travel-album, .travel-viewer { background: #fff; }
+@media (max-width: 700px) {
+  .travel-stop { --screen-bar: 22px; width: min(82vw, 70svh); }
+  .screen-chrome { padding: 0 8px; gap: 8px; font-size: 6px; letter-spacing: 1.4px; }
+  .screen-dots { gap: 3px; }
+  .screen-dots i { width: 4px; height: 4px; }
+  .travel-stack-meta { top: 82px; left: 7vw; font-size: 8px; gap: 6px; }
+  .travel-stack-meta span + span { font-size: 7px; }
+  .travel-actions {
+    top: auto; right: auto; bottom: max(84px, calc(env(safe-area-inset-bottom) + 74px));
+    left: 50%; transform: translateX(-50%); width: 204px; gap: 8px;
+  }
+  .travel-scroll-cue { font-size: 10px; }
+}
+@media (max-height: 550px) and (min-width: 701px) {
+  .travel-stop { --screen-bar: 18px; width: min(45vw, 70svh); }
+  .screen-chrome { font-size: 6px; }
+  .screen-dots i { width: 4px; height: 4px; }
+  .travel-stack-meta { top: 74px; left: 6vw; font-size: 8px; }
+  .travel-actions { gap: 8px; }
+  .travel-open-details, .travel-open-album { font-size: 11px; }
+  .travel-scroll-cue { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .travel-stop { will-change: auto; } }

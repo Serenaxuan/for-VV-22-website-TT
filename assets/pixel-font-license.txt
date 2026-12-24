@@ -1,0 +1,14 @@
+Zpix / 最像素, by SolidZORO
+Version: 3.3.0
+Source: https://github.com/SolidZORO/zpix-pixel-font
+Font: https://github.com/SolidZORO/zpix-pixel-font/releases/download/v3.3.0/zpix.woff2
+
+The author's published license allows free use for Personal Products and
+Education Products. This font is used in this personal birthday gift website.
+Commercial/Business Products require a separate license from the author.
+The font file is supplied unmodified.
+
+License and copyright statement:
+https://github.com/SolidZORO/zpix-pixel-font/blob/main/README.md
+
+Zpix 最像素为 SolidZORO 具有完全自主知识产权的产品。

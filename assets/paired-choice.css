@@ -1,0 +1,51 @@
+/* One primary action: reveal my photo, then keep both photos. */
+#film-keep { min-height: 44px; }
+#film-decision[data-paired="true"] .decision-paper {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 34px; width: min(100%, 710px); align-items: start;
+}
+#film-decision[data-paired="true"] .decision-answer,
+#film-decision[data-paired="true"] .choice-game { display: contents; }
+#film-decision[data-paired="true"] #choice-question { grid-column: 1 / -1; grid-row: 1; margin: 0; }
+#film-decision[data-paired="true"] #choice-result { grid-column: 1 / -1; grid-row: 2; margin: 0 0 7px; }
+#film-decision[data-paired="true"] .decision-memory { grid-column: 1; grid-row: 3; align-self: start; }
+#film-decision[data-paired="true"] #choice-preferred {
+  grid-column: 2; grid-row: 3; margin: 0; width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+}
+#film-decision[data-paired="true"] .selected-card,
+#film-decision[data-paired="true"] #choice-preferred > .story-photo {
+  display: block; position: relative; width: 100%; max-width: 240px;
+  height: auto; aspect-ratio: 4 / 5; flex: none; transform: none;
+}
+#film-decision[data-paired="true"] .selected-card-inner { transition: none; }
+#film-decision[data-paired="true"] .decision-hint,
+#film-decision[data-paired="true"] #choice-preferred > span:last-child {
+  display: block; max-width: none; margin: 12px 0 0; min-height: 20px;
+  font: 10px/1.8 var(--small); color: #997f8c;
+}
+#film-decision[data-paired="true"] #film-keep { grid-column: 1 / -1; grid-row: 4; justify-self: center; min-width: 240px; margin-top: 6px; }
+#film-decision[data-paired="true"] #film-choose-again { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin-top: 0; min-height: 36px; }
+@media (max-width: 700px) {
+  #film-decision[data-paired="true"] .decision-paper { gap: 12px; padding: 22px 18px; }
+  #film-decision[data-paired="true"] #choice-question,
+  #film-decision[data-paired="true"] #choice-result { font-size: 16px; }
+  #film-decision[data-paired="true"] .decision-hint,
+  #film-decision[data-paired="true"] #choice-preferred > span:last-child { font-size: 9px; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  #film-decision[data-paired="true"] .decision-paper {
+    width: min(100%, 700px); padding: 16px 24px; gap: 8px 20px;
+    grid-template-columns: 150px 150px minmax(0, 1fr);
+  }
+  #film-decision[data-paired="true"] .decision-memory { grid-column: 1; grid-row: 1 / 5; }
+  #film-decision[data-paired="true"] #choice-preferred { grid-column: 2; grid-row: 1 / 5; }
+  #film-decision[data-paired="true"] .selected-card,
+  #film-decision[data-paired="true"] #choice-preferred > .story-photo { max-width: 140px; }
+  #film-decision[data-paired="true"] #choice-question { grid-column: 3; grid-row: 1; }
+  #film-decision[data-paired="true"] #choice-result { grid-column: 3; grid-row: 2; margin: 0; }
+  #film-decision[data-paired="true"] #film-keep { grid-column: 3; grid-row: 3; min-width: 0; width: 100%; margin: 0; padding: 10px 8px; }
+  #film-decision[data-paired="true"] #film-choose-again { grid-column: 3; grid-row: 4; min-height: 32px; }
+  #film-decision[data-paired="true"] .decision-hint,
+  #film-decision[data-paired="true"] #choice-preferred > span:last-child { margin-top: 8px; font-size: 9px; }
+}

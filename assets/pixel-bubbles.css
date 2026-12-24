@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "Gift Pixel"; src: url("zpix.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+/* Keep this typography and palette confined to Part 1's dialogue. */
+#birthday-bubble, #form-bubble {
+  --pixel-ink: #89556d; --pixel-pink: #e8a0c5;
+  font-family: "Gift Pixel", monospace; font-style: normal;
+  color: var(--pixel-ink); background: #fffafd;
+  border: 3px solid var(--pixel-pink); border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px #fbe5f0, 4px 5px 0 #d795b6;
+  -webkit-font-smoothing: none; text-rendering: geometricPrecision;
+}
+#birthday-bubble::before, #form-bubble::before {
+  inset: 7px; border: 1px solid #edbed4; border-radius: 0;
+}
+#birthday-bubble::after, #form-bubble::after {
+  width: 9px; height: 9px; border-radius: 0; background: #fffafd;
+  border: 2px solid var(--pixel-pink); box-shadow: none;
+}
+#birthday-bubble .bubble-heart { display: none; }
+#birthday-bubble p, #birthday-bubble[data-kind="invitation"] p {
+  font: 24px/1.35 "Gift Pixel", monospace; margin: 4px 0 18px; letter-spacing: 0;
+}
+#birthday-bubble p span, #birthday-bubble[data-kind="invitation"] p span {
+  font: 18px/1.65 "Gift Pixel", monospace; color: #ae6087; letter-spacing: 0;
+}
+#birthday-bubble .choices button {
+  min-height: 44px; padding: 7px 20px; border-radius: 2px;
+  font: 18px/1.25 "Gift Pixel", monospace; border: 2px solid #dfa5c0;
+  background: #fff0f7; color: #89556d;
+  box-shadow: inset 1px 1px 0 #fff, 2px 3px 0 #d795b6;
+}
+#birthday-bubble .choices button:first-child {
+  background: #f1bad4; border-color: #d78faf; color: #75455f;
+  box-shadow: inset 1px 1px 0 #ffe9f4, 2px 3px 0 #c77ea2;
+}
+#birthday-bubble .choices button span { color: inherit; font-size: 14px; }
+#birthday-bubble .choices button:hover { transform: translateY(-1px); }
+#birthday-bubble .choices button:active { transform: translate(2px, 2px); box-shadow: none; }
+#birthday-bubble .bubble-reply { font: 12px/1.6 "Gift Pixel", monospace; color: #a2577d; }
+#birthday-bubble[data-kind="invitation"] { width: min(360px, calc(100vw - 32px)); padding: 25px 22px 23px; border-radius: 3px; }
+#birthday-bubble[data-kind="invitation"] p { margin: 0 0 20px; }
+#birthday-bubble[data-kind="invitation"] .choices button { font-size: 18px; }
+#birthday-bubble[data-kind="birthday"] { padding: 20px 18px 16px; }
+#form-bubble { padding: 14px 20px; border-radius: 3px; }
+#form-bubble p { font: 24px/1.4 "Gift Pixel", monospace; letter-spacing: 0; }
+#form-bubble .form-prefix { color: #ae6087; font-size: 12px; line-height: 1.7; letter-spacing: 0; }
+#birthday-bubble[data-compact="stacked"] { padding: 10px 12px; border-radius: 3px; }
+#birthday-bubble[data-compact="stacked"] p { font: 18px/1.25 "Gift Pixel", monospace; margin: 2px 0 8px; }
+#birthday-bubble[data-compact="stacked"] p span { font: 12px/1.5 "Gift Pixel", monospace; }
+#birthday-bubble[data-compact="stacked"] .choices button { padding: 5px 12px; font-size: 12px; min-height: 44px; }
+@media (max-width: 600px) {
+  #form-bubble { padding: 12px 15px; }
+  #form-bubble p { font-size: 18px; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  #birthday-bubble[data-kind="invitation"] { padding: 16px 20px; width: 315px; }
+  #birthday-bubble[data-kind="invitation"] p { font-size: 24px; margin-bottom: 12px; }
+  #birthday-bubble[data-kind="invitation"] p span { font-size: 18px; }
+  #birthday-bubble[data-kind="birthday"] { display: block; padding: 5px 12px; }
+  #birthday-bubble[data-kind="birthday"] p { font-size: 18px; line-height: 1.2; margin: 0 0 6px; }
+  #birthday-bubble[data-kind="birthday"] p span { font-size: 12px; line-height: 1.2; }
+  #birthday-bubble[data-kind="birthday"] .bubble-reply { font-size: 12px; line-height: 1.25; }
+  #birthday-bubble[data-kind="birthday"] .bubble-reply:not(:empty) { margin-top: 3px; }
+  #birthday-bubble[data-compact="stacked"] { padding: 7px 10px; }
+  #form-bubble { padding: 9px 13px; }
+  #form-bubble p { font-size: 18px; line-height: 1.25; }
+}

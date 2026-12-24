@@ -1,0 +1,43 @@
+/* v14 · horizontal film pull and a fully articulated SVG locket */
+.film-roll.horizontal-roll { width: min(100%, 1000px); padding: 0 0 24px; }
+.film-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #adbdcc transparent; overscroll-behavior-x: contain; }
+.film-runway { --roll-offset: 240px; --box-width: 260px; --strip-height: 148px; --handle-width: 36px; position: relative; display: flex; align-items: flex-start; width: max-content; min-width: 100%; min-height: 374px; padding: 51px 45px 0 calc(var(--roll-offset) + var(--box-width)); }
+.horizontal-roll .film-cartridge { width: var(--box-width); top: 15px; left: var(--roll-offset); z-index: 3; }
+.horizontal-roll .film-aperture { height: var(--strip-height); width: 160px; margin: 0; flex: none; }
+.horizontal-roll .film-continuous { display: flex; width: max-content; height: 100%; }
+.horizontal-roll .film-cell { height: var(--strip-height); width: auto; flex: none; aspect-ratio: 158 / 146; }
+.horizontal-roll .film-cell-photo { left: 3.2%; top: 15.4%; width: 94%; height: 69.2%; }
+.horizontal-roll .film-cell-number { left: auto; right: 8%; bottom: 4%; transform: none; }
+.horizontal-roll .film-pull { flex: none; width: var(--handle-width); height: var(--strip-height); margin: 0; padding: 10px 5px; flex-direction: column; justify-content: center; gap: 10px; font-size: 11px; }
+.horizontal-roll .film-pull > span { writing-mode: vertical-rl; }
+.horizontal-roll .film-pull i { font-size: 16px; }
+.horizontal-roll .roll-side-note { top: 244px; left: calc(var(--roll-offset) + var(--box-width) + 18px); right: auto; white-space: nowrap; font-size: 36px; transform: rotate(3deg); pointer-events: none; }
+.horizontal-roll .roll-side-note::after { content: "↑"; font-size: 44px; margin: -58px 0 0 175px; transform: rotate(13deg); }
+.horizontal-roll .pull-caption { margin-top: 15px; }
+.code-locket .code-locket-chain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.code-locket .code-heart { position: absolute; left: 48%; top: 36%; width: 50%; height: 50%; perspective: 1000px; perspective-origin: 4% 43%; }
+.code-heart-base, .code-heart-rim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.code-heart-base { z-index: 0; }
+.code-heart-rim { z-index: 2; pointer-events: none; }
+.code-locket .locket-photo { z-index: 1; inset: 0; width: 100%; height: 100%; mask: none; -webkit-mask: none; clip-path: url(#code-heart-photo); background: #f5efe4; overflow: hidden; }
+.code-locket .locket-photo img { left: 8%; top: 9%; width: 84%; height: 80%; object-fit: cover; transform: none; }
+.code-locket #locket-target { left: 10%; top: 12%; width: 80%; height: 75%; }
+.code-locket .heart-lid { inset: 0; z-index: 4; width: 100%; height: 100%; transform-origin: 4% 43%; transform-style: preserve-3d; transition: none; opacity: 1; pointer-events: none; }
+.locket-object.code-locket[data-open="true"] .heart-lid { transform: rotateY(-156deg) rotateZ(-12deg); opacity: 1; }
+.locket-object.code-locket[data-open="false"] .heart-lid { transform: none; opacity: 1; }
+.code-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.code-face-back { transform: rotateY(180deg); }
+.code-heart-hinge { position: absolute; left: 1.5%; top: 42%; width: 5.5%; height: 12%; border-radius: 3px; background: linear-gradient(90deg, #778392, #f8fafc 36%, #adb8c5 55%, #e5ebf1 80%, #8491a0); border: 1px solid #8f9aa7; box-shadow: 1px 1px 2px #66727b22; z-index: 5; pointer-events: none; }
+@media (max-width: 700px) {
+  .film-roll.horizontal-roll { width: 100%; padding-top: 0; }
+  .film-runway { --roll-offset: 8px; --box-width: 180px; --strip-height: 103px; --handle-width: 28px; min-height: 300px; padding-top: 40px; padding-right: 20px; }
+  .horizontal-roll .film-cartridge { top: 15px; }
+  .horizontal-roll .roll-side-note { top: 197px; left: calc(var(--roll-offset) + 190px); font-size: 23px; }
+  .horizontal-roll .roll-side-note::after { display: none; }
+  .horizontal-roll .film-pull { font-size: 9px; padding: 8px 3px; gap: 4px; }
+  .horizontal-roll .pull-caption { font-size: 8px; gap: 10px; letter-spacing: .3px; }
+  .code-locket .code-heart { perspective: 650px; }
+}
+@media (max-width: 370px) {
+  .horizontal-roll .roll-side-note { font-size: 20px; left: calc(var(--roll-offset) + 186px); }
+}

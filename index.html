@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <base href="./assets/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8edf1">
+  <title>For VV, always. · Happy 22nd Birthday</title>
+  <link rel="stylesheet" href="style.css?v=20261214-22">
+  <link rel="stylesheet" href="ritual.css?v=20261221-34">
+  <link rel="stylesheet" href="archive.css?v=20261214-25">
+  <link rel="stylesheet" href="collage.css?v=20261214-22">
+  <link rel="stylesheet" href="interaction.css?v=20261214-22">
+  <link rel="stylesheet" href="navigation.css?v=20261214-22">
+  <link rel="stylesheet" href="story-moments.css?v=20261214-22">
+  <link rel="stylesheet" href="tucked-notes.css?v=20261214-22">
+  <link rel="stylesheet" href="smooth-film.css?v=20261214-22">
+  <link rel="stylesheet" href="travel-gallery.css?v=20261214-22">
+  <link rel="stylesheet" href="travel-stack.css?v=20261214-24">
+  <link rel="stylesheet" href="photobooth.css?v=20261221-40">
+  <link rel="stylesheet" href="copy-cleanup.css?v=20261214-26">
+  <link rel="preload" href="zpix.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="twin-letters.css?v=20261221-36">
+  <link rel="stylesheet" href="pixel-bubbles.css?v=20261215-31">
+  <link rel="stylesheet" href="paired-choice.css?v=20261215-31">
+  <link rel="preload" href="fonts/wish-swash.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="wish-type.css?v=20261221-36">
+  <link rel="stylesheet" href="booth-entrance.css?v=20261221-36">
+  <link rel="stylesheet" href="story-update.css?v=20261223-44">
+  <script src="assets.js?v=20261214-22" defer></script>
+  <script src="memories.js?v=20261214-22" defer></script>
+  <script src="story.js?v=20261223-44" defer></script>
+  <script src="embroidery.js?v=20261223-44" defer></script>
+  <script src="ritual.js?v=20261223-44" defer></script>
+  <script src="travel-stack.js?v=20261214-24" defer></script>
+  <script src="photobooth-film.js?v=20261214-27" defer></script>
+  <script src="photobooth-paper.js?v=20261221-40" defer></script>
+  <script src="photobooth.js?v=20261221-39" defer></script>
+  <script src="letter-ribbon.js?v=20261223-44" defer></script>
+  <script src="archive.js?v=20261223-44" defer></script>
+  <script src="main.js?v=20261223-44" defer></script>
+  <script src="wish-type.js?v=20261223-44" defer></script>
+</head>
+<body>
+  <main id="page" class="page" data-phase="loading" data-step="0">
+    <div class="ambient" aria-hidden="true"></div>
+
+    <section id="scene" class="scene" aria-label="VV 的生日小游戏">
+      <div id="world" class="world">
+        <img class="scene-photo" src="./images/甜甜底图.png" alt="蓝白条纹生日房间，右侧是甜甜">
+        <img id="final-photo" class="final-photo" src="./images/底图1.png" alt="蓝白条纹生日房间">
+        <svg class="doodles" viewBox="0 0 2560 1440" fill="none" aria-hidden="true">
+          <defs>
+            <marker id="arrow-tip" viewBox="0 0 20 20" refX="16" refY="10" markerWidth="4" markerHeight="4" orient="auto">
+              <path d="M3 3L17 10L3 17" stroke="#5383c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <path class="doodle-line coat-line" d="M180 540C64 617 68 727 144 725C245 720 209 638 137 688C34 756 68 827 145 852" marker-end="url(#arrow-tip)"/>
+          <path class="doodle-line football-line" d="M1600 1390C1790 1470 1850 1280 1795 1220" marker-end="url(#arrow-tip)"/>
+          <path class="doodle-line friend-line" d="M1610 810C1480 681 1600 563 1668 634C1727 705 1560 682 1618 541C1665 440 1762 454 1804 492" marker-end="url(#arrow-tip)"/>
+          <g class="doodle-glints" stroke="#8e79bc" stroke-width="5" stroke-linecap="round">
+            <path d="M237 155V181M237 253V277M178 216H199M277 216H300"/>
+            <path d="M2318 156V175M2318 257V277M2260 217H2280M2359 217H2380"/>
+          </g>
+          <path class="doodle-heart" d="M870 592C837 552 799 584 821 615L870 661L919 615C943 579 898 554 870 592Z" stroke="#e095af" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div id="items" class="items" inert>
+          <div id="tiantian" class="tiantian" hidden><img alt="甜甜来到 VV 身旁" draggable="false"></div>
+          <button id="computer" class="sprite prop" aria-label="电脑，拖到 VV 手边" type="button">
+            <img alt="" draggable="false">
+          </button>
+          <button id="coat" class="sprite prop" aria-label="白大褂，拖到 VV 身上" type="button">
+            <img alt="" draggable="false">
+          </button>
+          <button id="football" class="sprite prop" aria-label="足球，拖到 VV 脚下" type="button">
+            <img alt="" draggable="false">
+          </button>
+          <button id="hat" class="sprite prop" aria-label="生日帽，拖到 VV 头上" type="button">
+            <img alt="" draggable="false">
+          </button>
+          <button id="balloon" class="sprite prop" aria-label="数字 22 气球，点一下飞走，也可以拖动" type="button" hidden>
+            <img alt="" draggable="false">
+          </button>
+          <button id="vv" class="sprite character" aria-label="VV，可以拖动或接收选中的道具" type="button">
+            <img alt="" draggable="false">
+            <span id="worn-hat" class="worn-hat" hidden><img alt="" draggable="false"></span>
+          </button>
+        </div>
+        <div id="drop-zone" class="drop-zone" aria-hidden="true">
+          <span id="drop-label"></span>
+        </div>
+        <div id="sparkles" class="sparkles" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div id="opening-photo" class="opening-photo" aria-hidden="true"></div>
+    <div id="fog-surface" class="fog-surface" tabindex="0" role="button"
+      aria-label="Happy 22nd Birthday。用鼠标或手指擦开雾气；键盘按 Enter 继续。">
+      <canvas id="fog" aria-hidden="true"></canvas>
+      <h1 class="sr-only">For VV, always. Happy 22nd Birthday</h1>
+      <div class="opening-instructions">
+        <p>用鼠标或手指，慢慢擦开雾气</p>
+      </div>
+    </div>
+    <canvas id="celebration" class="celebration" aria-hidden="true"></canvas>
+    <aside id="form-bubble" class="form-bubble" hidden role="status" aria-live="polite">
+      <p id="form-title"></p>
+    </aside>
+
+    <header class="masthead">
+      <span class="brand">for VV, always.</span>
+      <nav id="chapter-nav" class="chapter-nav" aria-label="故事导航">
+        <button type="button" data-chapter-link="dress" aria-current="page">换装</button>
+        <button type="button" data-chapter-link="wish">许愿</button>
+        <button type="button" data-chapter-link="film">胶片</button>
+        <button type="button" data-chapter-link="heart">照片套</button>
+        <button type="button" data-chapter-link="travel">旅行</button>
+        <button type="button" data-chapter-link="booth">照相亭</button>
+      </nav>
+      <div id="step-display" class="step-display" aria-hidden="true">
+        <span id="step-number">01 / 04</span>
+        <span id="step-title">给 VV 穿上白大褂</span>
+      </div>
+      <button id="replay" class="replay" type="button" aria-label="重新开始，回到擦雾开场">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 8a8 8 0 1 1-1 8M5 3v5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        重放
+      </button>
+    </header>
+
+    <div id="game-hint" class="game-hint">
+      <span id="hint-text">拖动白大褂到 VV 身上</span>
+      <span class="hint-secondary">也可以点选道具，再点 VV</span>
+    </div>
+
+    <aside id="birthday-bubble" class="birthday-bubble" aria-label="甜甜的生日祝福" hidden>
+      <span class="bubble-heart" aria-hidden="true">♡</span>
+      <p id="bubble-message">Round1<br><span>VV换装小游戏</span><br>Are you ready?</p>
+      <div class="choices">
+        <button id="yes" type="button">Yes <span aria-hidden="true">♡</span></button>
+        <button id="no" type="button">No</button>
+      </div>
+      <span id="bubble-reply" class="bubble-reply" aria-live="polite"></span>
+    </aside>
+
+    <div id="ending" class="ending" hidden aria-live="polite">
+      <p><span class="ending-happy">Happy</span><span class="ending-age">22<sup>nd</sup></span><span class="ending-birthday">Birthday, VV.</span></p>
+    </div>
+
+    <section id="birthday-ritual" class="birthday-ritual" hidden inert
+      aria-labelledby="ritual-heading" data-state="idle">
+      <div class="ritual-paper" aria-hidden="true"></div>
+      <header class="ritual-heading">
+        <h2 id="ritual-heading">W &amp; V</h2>
+      </header>
+
+      <div id="ritual-visual" class="ritual-visual">
+        <div id="ritual-canvas" class="ritual-canvas">
+          <div id="cake-plate" class="cake-plate"></div>
+          <div id="time-disc" class="time-disc">
+            <div class="disc-groove"></div>
+            <svg id="disc-ticks" class="disc-ticks" viewBox="0 0 680 680" fill="none"></svg>
+          </div>
+          <div id="photo-rotor" class="photo-rotor"></div>
+          <div id="cake-sticker" class="cake-sticker" aria-hidden="true">
+            <svg id="cake-sticker-drawing" viewBox="0 0 580 360" fill="none">
+              <path d="M201 27Q201 15 213 15H367Q379 15 379 27V92H450Q464 92 464 106V190H530Q544 190 544 204V313Q544 337 520 337H60Q36 337 36 313V204Q36 190 50 190H116V106Q116 92 130 92H201Z" fill="#fffaf0" stroke="#fffdf8" stroke-width="20" stroke-linejoin="round"/>
+              <rect x="201" y="18" width="178" height="90" rx="13" fill="#f3e1db" stroke="#c898a5" stroke-width="2"/>
+              <rect x="117" y="101" width="346" height="107" rx="14" fill="#f8eee0" stroke="#c898a5" stroke-width="2"/>
+              <rect x="37" y="197" width="506" height="135" rx="18" fill="#f2e3df" stroke="#c898a5" stroke-width="2"/>
+              <path d="M207 42Q221 62 235 42Q249 62 263 42Q277 62 291 42Q305 62 319 42Q333 62 347 42Q361 62 375 42M123 128Q143 155 163 128Q183 155 203 128Q223 155 243 128Q263 155 283 128Q303 155 323 128Q343 155 363 128Q383 155 403 128Q423 155 443 128Q451 139 457 128M43 226Q67 257 91 226Q115 257 139 226Q163 257 187 226Q211 257 235 226Q259 257 283 226Q307 257 331 226Q355 257 379 226Q403 257 427 226Q451 257 475 226Q499 257 523 226" stroke="#fffdf4" stroke-width="9" stroke-linecap="round"/>
+              <path d="M55 313H525M135 188H445M218 90H362" stroke="#d6b5b8" stroke-width="2" stroke-linecap="round"/>
+              <text x="290" y="301" text-anchor="middle" fill="#915665" font-family="Georgia,serif" font-size="51" font-style="italic">22</text>
+            </svg>
+            <img id="cake-sticker-image" src="ritual-assets/cake-off.webp" alt="" draggable="false">
+            <img id="cake-sticker-lit" src="ritual-assets/cake-lit.webp" alt="" draggable="false">
+            <span id="cake-sticker-glow" class="cake-sticker-glow"></span>
+            <span id="cake-sticker-smoke" class="cake-sticker-smoke"></span>
+          </div>
+          <div id="childhood-pair" class="childhood-pair" hidden role="group" aria-label="让小时候的我们见一面">
+            <button id="childhood-girl" class="childhood-head childhood-girl" type="button" disabled
+              aria-label="向右拖，或点一下，让小时候的我们见一面">
+              <img src="ritual-assets/childhood-girl.webp" alt="" draggable="false">
+            </button>
+            <button id="childhood-boy" class="childhood-head childhood-boy" type="button" disabled
+              aria-label="向左拖，或点一下，让小时候的我们见一面">
+              <img src="ritual-assets/childhood-boy.webp" alt="" draggable="false">
+            </button>
+            <span id="childhood-heart" class="childhood-heart" aria-hidden="true">♡</span>
+            <svg class="childhood-arrows" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+              <path d="M4 55Q34 23 68 54M51 34L70 55L45 62M196 55Q166 23 132 54M149 34L130 55L155 62" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <figure id="childhood-photo" class="childhood-photo" hidden>
+            <img id="childhood-frame-3" src="ritual-assets/childhood-frame-3.webp" alt="想象中，小时候的我们抱在一起" draggable="false">
+            <img id="childhood-frame-4" src="ritual-assets/childhood-frame-4.webp" alt="想象中，小时候的我们又靠近了一点" draggable="false">
+          </figure>
+          <figure id="childhood-scene" class="childhood-scene" hidden>
+            <img id="childhood-scene-5" src="ritual-assets/childhood-scene-5.webp" alt="想象中，小时候的我们并肩坐在一起" draggable="false">
+            <img id="childhood-scene-6" src="ritual-assets/childhood-scene-6.webp" alt="想象中，小时候的我们一起过生日" draggable="false">
+          </figure>
+          <div id="birthday-candle" class="birthday-candle">
+            <span class="candle-halo"></span><span class="candle-flame"></span>
+            <span class="candle-wick"></span><span class="candle-wax"></span>
+          </div>
+          <div id="dial-pointer" class="dial-pointer"><span></span></div>
+          <div id="dial-core" class="dial-core">
+            <span class="disc-title">MEMORIES</span>
+            <span id="dial-date" class="dial-date">MAY</span>
+            <span class="disc-hole"></span>
+          </div>
+          <span class="ritual-star star-one">✧</span>
+          <span class="ritual-star star-two">✦</span>
+          <span class="ritual-star star-three">✧</span>
+        </div>
+      </div>
+
+      <aside id="origin-note" class="origin-note" hidden aria-label="五月一日的小纸条">
+        <span class="origin-note-date">05 / 01 <i aria-hidden="true">♡</i> OUR BEGINNING</span>
+        <p id="origin-note-text">五一节，第一张合照呀。虽然老是说还不如不过那个五一节，就没后面那些事，但还是谢谢五一节吧。。。</p>
+      </aside>
+
+      <footer class="ritual-caption">
+        <span id="ritual-kicker" class="ritual-kicker" hidden></span>
+        <p id="ritual-title" class="ritual-title">make a wish</p>
+        <p id="ritual-note" class="ritual-note"></p>
+        <div id="wish-countdown" class="wish-countdown" hidden role="timer"
+          aria-label="许愿倒计时，5 秒">
+          <span id="wish-digit" class="wish-digit">5</span>
+          <span class="wish-progress"><i id="wish-progress-fill"></i></span>
+        </div>
+        <button id="ritual-action" class="wish-again ritual-action" type="button" hidden>一起许个愿 <span aria-hidden="true">♡</span></button>
+        <button id="wish-again" class="wish-again" type="button" hidden>再许一个愿望 <span aria-hidden="true">↺</span></button>
+        <button id="ritual-continue" class="wish-again" type="button" hidden>开启下一篇 <span aria-hidden="true">♡</span></button>
+      </footer>
+    </section>
+
+    <section id="memory-story" class="memory-story" hidden inert data-view="film">
+      <div class="story-paper" aria-hidden="true"></div>
+      <section id="film-chapter" class="story-chapter film-chapter" aria-labelledby="film-title">
+        <header class="story-heading">
+          <h2 id="film-title">把日子，一张张收好。</h2>
+          <p id="film-subtitle">按住右侧「拉这里」，向右拖动。拉完 9 张，再选你最爱的那张。</p>
+        </header>
+        <div id="film-workspace" class="film-workspace">
+          <div id="film-roll" class="film-roll horizontal-roll">
+            <div id="film-scroll" class="film-scroll" aria-label="横向展开的胶片">
+              <div id="film-runway" class="film-runway">
+                <img class="film-cartridge" src="./images/交互素材/胶片盒-横向.png" alt="从右侧拉出胶片的黄色胶片盒" draggable="false">
+                <div id="film-ribbon" class="film-ribbon">
+                  <div id="film-aperture" class="film-aperture">
+                    <div id="film-continuous" class="film-continuous" aria-label="九张连续照片"></div>
+                  </div>
+                  <div id="film-story-labels" class="film-story-labels" aria-label="胶片外沿的四张故事标签"></div>
+                </div>
+                <button id="film-pull" class="film-pull" type="button" aria-describedby="film-subtitle" aria-label="按住这里向右拉；也可按右方向键或回车">
+                  <span>拉这里</span><i aria-hidden="true">→</i><small>向右拉</small>
+                </button>
+                <span class="film-drag-hint" aria-hidden="true">按住这里，向右拉 →</span>
+              </div>
+            </div>
+            <div class="pull-caption"><span id="archive-count">01 / 09</span><span>向右拉开 · 松手保留进度</span></div>
+            <div class="film-actions">
+              <button id="film-advance" class="story-button" type="button">帮我展开下一张 →</button>
+              <button id="film-show-all" class="story-text-button" type="button">一次展开 9 张 ♡</button>
+            </div>
+          </div>
+          <div id="film-archive" class="film-archive" hidden>
+            <div class="archive-label"><span id="archive-label" hidden></span><span>01 — 09</span></div>
+            <div id="film-wall" class="film-wall" aria-label="九张回忆的手绘拼贴"></div>
+            <p id="archive-note" class="archive-note">轻点你最爱的那一张 ♡</p>
+          </div>
+          <div id="film-decision" class="film-decision" role="dialog" aria-modal="true" aria-label="选中的回忆和悄悄话" hidden>
+            <div class="decision-paper">
+              <div class="decision-memory">
+                <button id="selected-card" class="selected-card" type="button" aria-label="翻转选中的照片"></button>
+                <span id="decision-hint" class="decision-hint">先写下选择它的理由。</span>
+              </div>
+              <div class="decision-answer">
+                <div id="choice-game" class="choice-game" hidden>
+                  <p id="choice-result" class="choice-result" hidden role="status" aria-live="polite"></p>
+                  <div id="choice-reason-wrap" class="choice-reason-wrap" hidden>
+                    <label class="choice-reason-label" for="choice-reason">选择原因</label>
+                    <textarea id="choice-reason" class="choice-reason" rows="2" placeholder="选择它的理由"></textarea>
+                  </div>
+                  <div id="choice-preferred" class="choice-preferred" hidden></div>
+                </div>
+                <button id="film-keep" class="story-button" type="button" aria-expanded="false" aria-controls="selected-card choice-preferred">翻面，看看我的理由</button>
+                <button id="film-choose-again" class="story-text-button" type="button">再看看其他回忆</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="story-footer"><button id="film-back-ritual" class="story-text-button" type="button">再许一个愿望 ↺</button></footer>
+      </section>
+
+      <section id="heart-chapter" class="story-chapter heart-chapter" aria-labelledby="heart-title" hidden>
+        <h2 id="heart-title" class="sr-only">LOVE WINS ALL</h2>
+        <div id="letter-scene" class="letter-scene" data-revealed="false">
+          <span class="letter-holy-light" aria-hidden="true"></span>
+          <div class="love-heading wish-love" aria-hidden="true">LOVE WINS ALL</div>
+          <p id="ribbon-hint" class="ribbon-hint" aria-live="polite">把下面两张照片拖进爱心框</p>
+          <svg class="letter-defs" aria-hidden="true">
+            <defs>
+              <clipPath id="sleeve-heart" clipPathUnits="objectBoundingBox">
+                <path d="M.5 .2C.23-.08-.07.13.055.42C.135.62.34.81.5.96C.66.81.865.62.945.42C1.07.13.77-.08.5.2Z"/>
+              </clipPath>
+              <linearGradient id="satin-pink" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#d686a7"/><stop offset=".32" stop-color="#efa6c4"/><stop offset=".48" stop-color="#f7b8d1"/><stop offset=".74" stop-color="#e99bbb"/><stop offset="1" stop-color="#cf7b9f"/>
+              </linearGradient>
+              <linearGradient id="satin-fold"><stop stop-color="#cb7a9c"/><stop offset=".45" stop-color="#f4b8d0"/><stop offset="1" stop-color="#db8aa9"/></linearGradient>
+            </defs>
+          </svg>
+          <svg class="ribbon-tails" viewBox="0 0 1000 1250" aria-hidden="true">
+            <path d="M496 328C376 377 277 467 325 621C391 832 468 1011 622 1222L681 1199C527 973 440 807 393 613C354 453 394 407 513 354Z" fill="url(#satin-pink)"/>
+            <path d="M536 336C621 378 603 432 675 506C780 613 988 626 1005 740C1021 867 917 1018 795 1083L726 1071C889 1158 1055 904 1045 741C1038 601 806 576 723 489C647 409 654 364 551 322Z" fill="url(#satin-pink)"/>
+            <path d="M339 600C403 827 495 1040 658 1207M693 501C807 598 1009 637 1017 749" fill="none" stroke="#fbd3e2" stroke-width="2" opacity=".7"/>
+          </svg>
+          <button id="pig-envelope" class="pig-envelope" type="button" aria-label="点击小猪，打开信封" aria-hidden="true" aria-expanded="false" aria-controls="pig-letter" disabled>
+            <svg class="pig-back-flap" viewBox="0 0 600 430" aria-hidden="true"><path class="pig-open-flap" d="M10 17L272 232Q300 255 328 232L590 17" fill="#f7c4d2" stroke="#d38aa3" stroke-width="2"/></svg>
+            <span id="pig-letter" class="pig-letter" aria-hidden="true"><span id="pig-letter-text" class="pig-letter-text"></span><span id="pig-letter-recipient" class="pig-letter-recipient">代殊唯亲启</span></span>
+            <img class="pig-card-art" src="decorations/angel-pig-letter.svg" alt="" draggable="false">
+          </button>
+          <figure id="preset-sleeve" class="photo-sleeve preset-sleeve">
+            <span class="sleeve-label sleeve-label-top">MY LOVER</span>
+            <div class="sleeve-paper"><div id="preset-photo" class="sleeve-photo" role="button" tabindex="0" aria-label="左边爱心框，放入照片"></div></div>
+            <figcaption class="sleeve-label">DARLING</figcaption>
+          </figure>
+          <figure id="visitor-sleeve" class="photo-sleeve visitor-sleeve">
+            <span class="sleeve-label sleeve-label-top">DEAREST</span>
+            <div class="sleeve-paper"><div id="visitor-photo" class="sleeve-photo" role="button" tabindex="0" aria-label="右边爱心框，放入照片"></div></div>
+            <figcaption class="sleeve-label">MY UNIVERSE</figcaption>
+          </figure>
+          <div class="ribbon-handle" aria-hidden="true">
+            <svg class="ribbon-bow" viewBox="0 0 700 185" aria-hidden="true">
+              <g class="bow-loops">
+                <path d="M345 84C256 53 107-5 26 17L22 78C142 74 230 109 347 111Z" fill="url(#satin-pink)" stroke="#d78ba9" stroke-width="1.2"/>
+                <path d="M363 85C465 64 584 36 676 52L673 119C566 131 476 111 359 112Z" fill="url(#satin-pink)" stroke="#d78ba9" stroke-width="1.2"/>
+                <path d="M25 68C130 56 249 97 343 98M366 99C480 88 576 91 670 108" fill="none" stroke="#ffd1e3" stroke-width="3" opacity=".65"/>
+              </g>
+              <g class="bow-knot">
+                <path d="M333 75Q354 63 376 85L374 122Q351 133 330 110Z" fill="url(#satin-fold)" stroke="#cc7c9d" stroke-width="1.5"/>
+                <path d="M342 78Q337 101 349 118" fill="none" stroke="#ffdeeb" stroke-width="2" opacity=".7"/>
+              </g>
+              <path class="bow-tip" d="M357 114Q406 125 424 171L385 179Q379 140 345 126Z" fill="url(#satin-fold)"/>
+            </svg>
+          </div>
+          <div id="sleeve-tray" class="sleeve-tray" aria-label="把两张照片拖进爱心框">
+            <button id="sleeve-mine" class="sleeve-loose-photo" type="button" data-sleeve-source="mine" aria-pressed="false"></button>
+            <button id="sleeve-yours" class="sleeve-loose-photo" type="button" data-sleeve-source="yours" aria-pressed="false"></button>
+            <p id="sleeve-instruction" class="sleeve-instruction" role="status">拖进爱心框，也可点选照片后点爱心。</p>
+          </div>
+        </div>
+        <div class="letter-actions">
+          <button id="heart-travel" class="story-button letter-travel" type="button" hidden disabled>打开我们的旅行文件夹 ↗</button>
+        </div>
+        <footer class="story-footer"><button id="heart-back-film" class="story-text-button" type="button">← 回到回忆墙</button></footer>
+      </section>
+
+      <section id="travel-chapter" class="story-chapter travel-chapter" aria-labelledby="travel-title" hidden>
+        <header class="story-heading">
+          <h2 id="travel-title">去过的地方，都替我们记着。</h2>
+          <p>点「查看全部照片」或中央屏幕打开相册，滚动切换城市。</p>
+        </header>
+        <div id="travel-desktop" class="travel-desktop">
+          <svg class="travel-grain" aria-hidden="true"><filter id="travel-grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#travel-grain-filter)" opacity=".22"/></svg>
+          <div class="travel-stack-meta" aria-hidden="true"><span id="travel-stack-index">02 / 03</span><span id="travel-stack-count">36 PHOTOS</span></div>
+          <div id="travel-folders" class="travel-folders" aria-label="透视堆叠的旅行屏幕"></div>
+          <div id="travel-windows" class="travel-windows" hidden></div>
+          <nav id="travel-dock" class="travel-dock" aria-label="切换旅行文件夹" hidden></nav>
+        </div>
+        <footer class="story-footer"><button id="travel-back-heart" class="story-text-button" type="button">← 看看我们的照片</button></footer>
+        <div id="travel-actions" class="travel-actions">
+          <span id="travel-open-details" class="travel-open-details">平潭 · 36 张照片</span>
+          <button id="travel-open-album" class="travel-open-album" type="button" aria-controls="travel-windows" aria-describedby="travel-open-details travel-open-help">
+            <span>查看全部照片</span><i aria-hidden="true">↗</i>
+          </button>
+          <span id="travel-open-help" class="travel-scroll-cue">也可点击中央屏幕<br>滚动 / 上下滑动切换城市</span>
+          <button id="travel-go-booth" class="travel-go-booth" type="button"><span class="travel-booth-title"><span>一起合照</span><i aria-hidden="true">↗</i></span><small>开启22岁新篇章</small></button>
+        </div>
+      </section>
+      <section id="booth-chapter" class="story-chapter booth-chapter" aria-labelledby="booth-heading" data-state="entrance" data-result="false" hidden inert>
+        <div id="booth-entrance" class="booth-entrance" aria-label="Sweet memory 线描照相亭">
+          <div class="booth-facade">
+            <svg class="booth-facade-art" viewBox="0 0 900 1040" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M79 151L82 972H819L821 151M90 970L88 997H815L812 970"/>
+                <path d="M77 70H823V151H77ZM91 83H809V139H91Z"/>
+                <path d="M427 152V973M696 152V973M83 186H427M697 186H819"/>
+                <path d="M107 199H404V484H107ZM118 211H393V471H118Z"/>
+                <path d="M715 199H794V484H715ZM726 211H783V471H726Z"/>
+                <path d="M726 291H783M727 378H782M738 212V291M770 378V470"/>
+                <path d="M225 547H281V699H225ZM237 560H269V589H237ZM238 609H268V676H238Z"/>
+                <path d="M439 181H684M439 185V952H685V185M439 952H685"/>
+                <path d="M609 807Q637 790 665 807Q638 825 609 807ZM638 823V916M618 919H658"/>
+                <path d="M427 973L439 952M696 973L685 952"/>
+                <g class="booth-drawn-photos" stroke-width="1.5">
+                  <path d="M149 249L205 242L219 347L163 354ZM301 267L355 277L338 381L284 371Z"/>
+                  <path d="M167 266Q178 252 188 265Q194 279 181 283Q169 284 167 266ZM165 305Q181 280 199 301"/>
+                  <path d="M308 298Q319 283 331 298Q337 312 323 316Q309 314 308 298ZM301 339Q318 313 337 338"/>
+                  <path d="M213 351H286V440H213ZM226 374Q230 359 243 365Q255 374 245 384Q232 391 226 374ZM252 376Q257 361 269 368Q280 380 269 389Q256 391 252 376ZM223 417Q236 384 251 409Q266 386 279 417"/>
+                </g>
+              </g>
+              <text x="450" y="128" text-anchor="middle" class="booth-sign">Sweet memory</text>
+              <g class="booth-curtain" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M441 187Q450 181 459 191Q467 182 475 190Q484 182 493 190Q500 182 510 190Q519 182 528 190Q537 182 546 190Q556 181 564 191Q573 181 582 190Q590 182 600 190Q610 182 619 190Q628 183 637 190Q646 182 655 190Q665 182 681 188L678 743Q660 752 650 744Q637 754 625 745Q610 754 597 744Q583 752 570 744Q555 754 542 744Q527 753 514 744Q498 753 486 744Q471 753 459 744Q448 752 441 743Z" fill="#f5f3ec"/>
+                <path d="M459 191Q451 301 460 415T459 742M475 191Q486 316 476 468T487 743M494 194Q494 351 508 526T514 744M528 192Q517 350 530 493T542 744M546 193Q551 331 548 491T570 744M565 192Q570 374 579 531T598 744M602 192Q593 348 604 503T625 744M638 193Q627 357 637 535T650 744M661 191Q648 345 660 535T678 743"/>
+              </g>
+            </svg>
+            <button id="booth-enter" class="booth-enter" type="button" aria-label="拉开窗帘，进入 Sweet memory 照相亭" aria-controls="booth-layout">
+              <svg viewBox="0 0 95 58" fill="none" aria-hidden="true"><path d="M88 43Q54 53 9 17M11 38L8 15L32 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>点击进入</span>
+            </button>
+          </div>
+        </div>
+        <div id="booth-layout" class="booth-layout" hidden inert>
+          <header class="booth-intro">
+            <h2 id="booth-heading">One more memory.</h2>
+            <p id="booth-note">22岁，和你走向更多明天。</p>
+          </header>
+          <div id="booth-machine" class="booth-machine" aria-label="六选四照相亭">
+            <div id="booth-workspace" class="booth-workspace">
+              <div id="booth-camera-frame" class="booth-camera-frame">
+                <div class="booth-camera-paper">
+                  <svg class="booth-camera-border" viewBox="0 0 750 1000" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <pattern id="booth-lace-edge" width="40" height="26" patternUnits="userSpaceOnUse">
+                        <circle cx="20" cy="14" r="11" fill="#fffdf3" stroke="#d6cdbc" stroke-width=".7"/>
+                        <circle cx="20" cy="12" r="3.2" fill="#efeee7"/>
+                        <g fill="#bdb49f"><circle cx="12" cy="11" r=".9"/><circle cx="14" cy="7" r=".9"/><circle cx="20" cy="4" r=".9"/><circle cx="26" cy="7" r=".9"/><circle cx="28" cy="11" r=".9"/></g>
+                      </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="750" height="26" fill="url(#booth-lace-edge)"/>
+                    <rect x="0" y="0" width="750" height="26" transform="translate(750 1000) rotate(180)" fill="url(#booth-lace-edge)"/>
+                    <rect x="0" y="0" width="1000" height="26" transform="translate(750 0) rotate(90)" fill="url(#booth-lace-edge)"/>
+                    <rect x="0" y="0" width="1000" height="26" transform="translate(0 1000) rotate(-90)" fill="url(#booth-lace-edge)"/>
+                    <rect x="17" y="17" width="716" height="966" rx="3" fill="#fffdf3"/>
+                  </svg>
+                  <svg class="booth-camera-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M.6 .7 Q25 .2 50 .7 T99.3 .6 Q99.8 25 99.3 50 T99.4 99.3 Q75 99.8 50 99.3 T.6 99.4 Q.2 75 .6 50 T.6 .7Z" fill="none" stroke="#4c4842" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <div id="booth-screen" class="booth-screen">
+                <video id="booth-video" class="booth-video" autoplay muted playsinline aria-label="摄像头预览"></video>
+                <span class="booth-color-wash" aria-hidden="true"></span>
+                <span class="booth-film-grain" aria-hidden="true"></span>
+                <div id="booth-crop-guide" class="booth-crop-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <span class="booth-look" aria-hidden="true">请看镜头</span>
+                <button id="booth-camera-action" class="booth-camera-action" type="button" aria-label="打开摄像头" hidden>
+                  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 15h9l3-5h12l3 5h9v24H6V15Z" stroke="currentColor" stroke-width="1.2"/><circle cx="24" cy="26" r="8" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <span id="booth-camera-label">打开摄像头</span>
+                </button>
+                <div id="booth-countdown" class="booth-countdown" role="timer" aria-label="拍照倒计时" hidden>3</div>
+                  </div>
+                </div>
+              </div>
+              <aside class="booth-contact-sheet" aria-label="六张拍摄照片">
+                <div class="booth-contact-header"><span id="booth-contact-heading">拍摄进度</span><span id="booth-progress">0 / 6</span></div>
+                <div id="booth-shots" class="booth-shots" aria-label="从六张照片中选四张"></div>
+              </aside>
+              <aside id="booth-selected-panel" class="booth-selected-panel" aria-label="已选照片组成的四宫格" hidden>
+                <div class="booth-selection-paper">
+                  <h3 id="booth-paper-title">Sweet memory</h3>
+                  <canvas id="booth-paper-frame" class="booth-paper-art" width="1500" height="2000" aria-hidden="true"></canvas>
+                  <div id="booth-selected-grid" class="booth-selected-grid"></div>
+                  <canvas id="booth-paper-greeting" class="booth-paper-greeting" width="1500" height="2000" aria-hidden="true" hidden></canvas>
+                </div>
+                <span id="booth-selection" class="booth-selection-count">已选 0 / 4</span>
+              </aside>
+            </div>
+          </div>
+          <div id="booth-printer" class="booth-printer" aria-label="正在吐出相纸的打印口" hidden>
+            <div class="booth-printer-body" aria-hidden="true"></div>
+            <div class="booth-slot" aria-hidden="true"></div>
+            <div id="booth-output" class="booth-output" hidden>
+              <figure id="booth-print" class="booth-print"><img id="booth-print-image" alt="Sweet memory 童年大头、暗红 love vv 米色相纸、Happy 22nd Birthday 金色文字边、With tiantian 深红四宫格与星星、蛋糕、爱心贴纸"></figure>
+            </div>
+          </div>
+          <div class="booth-controls">
+            <p id="booth-status" class="booth-status" role="status" aria-live="polite">打开摄像头，给今天留下六个瞬间。</p>
+            <div class="booth-actions">
+              <button id="booth-primary" class="story-button booth-primary" type="button" hidden>打印这四张 →</button>
+              <button id="booth-retake" class="story-text-button booth-secondary" type="button" hidden>再拍一组 ↺</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <dialog id="travel-viewer" class="travel-viewer" aria-labelledby="viewer-caption">
+      <header class="viewer-heading"><span id="viewer-caption"></span><div><button id="viewer-replay" type="button">重放 ↺</button><button id="viewer-close" type="button" aria-label="关闭照片">×</button></div></header>
+      <div class="viewer-picture"><img id="viewer-image" alt="旅行回忆"></div>
+      <footer class="viewer-footer"><button id="viewer-prev" type="button" aria-label="上一张旅行照片">←</button><span id="viewer-count"></span><button id="viewer-next" type="button" aria-label="下一张旅行照片">→</button></footer>
+    </dialog>
+
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <div id="load-error" class="load-error" hidden role="alert">
+      <p>照片没有完整加载。</p>
+      <span>请把「代码」和「照片」保留在同一个 gift 文件夹中，再打开 index.html。</span>
+      <button type="button" onclick="location.reload()">重新加载</button>
+    </div>
+  </main>
+</body>
+</html>

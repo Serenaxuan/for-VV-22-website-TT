@@ -1,0 +1,40 @@
+/* A quiet way back, always in the same corner. */
+.previous-step {
+  position: fixed; left: max(22px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 77; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  max-width: calc(100vw - 40px); padding: 8px 3px; border: 0; border-radius: 0;
+  background: transparent; color: #526b86; font: 10px/1.4 var(--small); letter-spacing: .4px;
+  text-shadow: 0 1px 4px #fff9; cursor: pointer; touch-action: manipulation;
+  transition: color .2s ease;
+}
+.previous-step svg { width: 25px; height: 18px; flex: none; transition: transform .2s ease; }
+.previous-step:hover:not(:disabled) svg { transform: translateX(-3px); }
+.previous-step:hover:not(:disabled) { color: #9b5871; }
+.previous-step:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.previous-step:disabled { opacity: .42; cursor: default; }
+.previous-step[hidden] { display: none; }
+.page[data-chapter="4"] > .previous-step { color: #89586a; }
+.page[data-chapter="5"] > .previous-step { color: #676f73; }
+.film-decision .previous-step { color: #6e5b69; }
+.travel-viewer > .previous-step { color: #536474; }
+.story-chapter { padding-bottom: 76px; }
+.story-footer :is(#heart-back-film, #travel-back-heart) { display: none; }
+.story-footer:has(#heart-back-film, #travel-back-heart) { justify-content: flex-end; }
+.film-decision { padding-bottom: 76px; }
+.horizontal-roll .film-aperture { transition-property: none; }
+.travel-viewer { padding-bottom: 68px; }
+#ritual-continue { display: flex; width: max-content; max-width: 100%; margin: 12px auto 0; }
+#ritual-continue[hidden] { display: none; }
+@media (max-width: 700px) {
+  .previous-step { left: max(17px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); gap: 8px; font-size: 9px; }
+  .previous-step svg { width: 22px; }
+  .game-hint { bottom: max(70px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 700px) and (min-height: 551px) {
+  .birthday-ritual .ritual-caption,
+  .birthday-ritual[data-layout="dial"] .ritual-caption { bottom: max(73px, env(safe-area-inset-bottom)); }
+  .birthday-ritual[data-layout="dial"] .ritual-visual { bottom: 183px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .previous-step, .previous-step svg { transition: none; }
+}

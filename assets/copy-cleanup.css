@@ -1,0 +1,12 @@
+/* Keep the story and the controls; remove peripheral microcopy. */
+:is(.round-label, .step-kicker, .scene-caption, .bubble-from, .eyebrow,
+    .ritual-chapter, .ritual-margin, .disc-label, .disc-note,
+    .origin-note-signature, .ritual-kicker, .story-eyebrow,
+    .roll-side-note, .roll-tiny-note, .decision-kicker, .choice-kicker,
+    .story-photo-caption, .external-story-sign, .heart-letter-kicker,
+    .collage-footer, .reverse-signature) { display: none !important; }
+.story-footer > span, .collage-vv > span, .scrap-three > span,
+.keepsake-pocket > span, .ending-note { display: none; }
+.archive-label > #archive-label { visibility: hidden; }
+.story-heading h2 { margin-top: 0; }
+.ritual-heading h2 { margin-top: 0; }

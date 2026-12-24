@@ -1,0 +1,38 @@
+.booth-entrance {
+  position: absolute; inset: 6px 20px 76px;
+  display: grid; place-items: center; color: #885360;
+}
+.booth-facade {
+  position: relative; width: min(720px, 100%, calc((100svh - 160px) * .8654));
+  aspect-ratio: 900 / 1040;
+}
+.booth-facade-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.booth-sign { fill: currentColor; font: 400 64px "Wish Swash", Georgia, serif; letter-spacing: 1px; }
+.booth-curtain { transform-box: fill-box; transform-origin: left top; transition: transform .85s cubic-bezier(.2,.7,.2,1); }
+.booth-chapter[data-state="opening"] .booth-curtain { transform: scaleX(.18); }
+.booth-enter {
+  position: absolute; left: 77.5%; top: 58%; width: 20%;
+  min-height: 70px; padding: 0; border: 0; background: transparent;
+  color: #a36279; cursor: pointer; touch-action: manipulation;
+}
+.booth-enter svg { display: block; width: 90%; max-width: 100px; margin: 0 auto 3px; transition: transform .25s; }
+.booth-enter span { display: block; white-space: nowrap; font: 17px/1.5 var(--small); }
+.booth-enter:hover:not(:disabled) svg { transform: translate(-4px, -2px); }
+.booth-enter:focus-visible { outline: 2px dashed #a36279; outline-offset: 5px; }
+.booth-enter:disabled { cursor: default; opacity: .5; }
+@media (max-width: 700px) {
+  .booth-entrance { inset: 0 8px 90px; }
+  .booth-facade { width: min(100%, calc((100svh - 195px) * .8654)); }
+  .booth-enter { left: 76%; width: 23%; min-height: 64px; }
+  .booth-enter span { font-size: 15px; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .booth-entrance { inset: 0 18px 55px; }
+  .booth-facade { width: calc((100svh - 115px) * .8654); }
+  .booth-enter { left: 80%; top: 58%; width: 34%; min-height: 54px; }
+  .booth-enter svg { width: 64px; margin-left: 0; }
+  .booth-enter span { font-size: 15px; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booth-curtain, .booth-enter svg { transition: none; }
+}
