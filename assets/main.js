@@ -3,7 +3,7 @@
 // 全部位置以甜甜底图的 2560 × 1440 画布为基准。
 const GIFT_CONFIG = {
   width: 2560, height: 1440,
-  introPhoto: "./images/开场成年例图.png",
+  introPhoto: "./images/开场成年例图.webp?v=20261225-load1",
   positions: {
     computer: { x: 70, y: 110, width: 555 },
     coat: { x: 130, y: 635, width: 555 },
@@ -100,7 +100,7 @@ function cancelMotion(preserveArchive = false) {
 }
 function setSpriteAsset(sprite, key) {
   sprite.asset = key;
-  sprite.element.querySelector("img").src = GIFT_ASSETS[key].src;
+  if (phase !== "loading") sprite.element.querySelector("img").src = GIFT_ASSETS[key].src;
 }
 function place(sprite) {
   Object.assign(sprite.element.style, {
@@ -583,8 +583,6 @@ Object.keys(GIFT_CONFIG.positions).forEach((id, i) => {
 Object.entries(GIFT_ASSETS).forEach(([key, a]) => {
   masks[key] = Uint8Array.from(atob(a.mask), c => c.charCodeAt(0));
 });
-$("worn-hat").querySelector("img").src = GIFT_ASSETS.hat.src;
-$("tiantian").querySelector("img").src = GIFT_ASSETS.tiantian.src;
 $("no").addEventListener("click", () => {
   if (!["invitation", "question"].includes(phase)) return;
   $("bubble-reply").textContent = phase === "invitation" ? "没关系，我在这里等你 ♡" : "那我等你再选一次 ♡";
@@ -910,29 +908,104 @@ if ("ResizeObserver" in window) {
   new ResizeObserver(layout).observe(bubble);
   new ResizeObserver(layout).observe($("ending"));
 }
+// 固定版本地址让 HTML、CSS 和加载器共用缓存；仅失败的请求更换地址。
+const imageLoads = new Map(), imageAttempts = new Map();
+let initializing = false;
+const pauseLoad = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function requestImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const finish = error => {
+      clearTimeout(timeout);
+      image.onload = image.onerror = null;
+      if (error) { image.removeAttribute("src"); reject(error); }
+      else resolve(image);
+    };
+    const timeout = setTimeout(() => finish(new Error(`照片加载超时：${src}`)), 18000);
+    image.onload = () => finish();
+    image.onerror = () => finish(new Error(`无法加载照片：${src}`));
+    image.src = src;
+  });
+}
+function loadImage(src) {
+  if (imageLoads.has(src)) return imageLoads.get(src);
+  const pending = (async () => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt) {
+        announce(`网络有些慢，正在自动重试照片（${attempt + 1}/3）。`);
+        await pauseLoad(700 * attempt);
+      }
+      const count = imageAttempts.get(src) || 0;
+      imageAttempts.set(src, count + 1);
+      const address = count
+        ? `${src}${src.includes("?") ? "&" : "?"}retry=${Date.now()}-${count}`
+        : src;
+      try { return await requestImage(address); }
+      catch (error) { if (attempt === 2) throw error; }
+    }
+  })();
+  imageLoads.set(src, pending);
+  pending.catch(() => { if (imageLoads.get(src) === pending) imageLoads.delete(src); });
+  return pending;
+}
+async function loadImages(paths) {
+  const images = new Array(paths.length), failures = [];
+  let next = 0;
+  // 限制同时下载的数量，避免弱网络上所有素材争抢带宽。
+  await Promise.all(Array.from({ length: Math.min(3, paths.length) }, async () => {
+    while (next < paths.length) {
+      const index = next++;
+      try { images[index] = await loadImage(paths[index]); }
+      catch (error) { failures.push(error); }
+    }
+  }));
+  if (failures.length) throw new Error(`${failures.length} 张照片暂时无法加载。`);
+  return images;
+}
+async function waitForPixelFont() {
+  if (!document.fonts) return;
+  let timeout;
+  try {
+    await Promise.race([
+      document.fonts.load('24px "Gift Pixel"', "医生足球科研 Round1"),
+      new Promise(resolve => { timeout = setTimeout(resolve, 2000); })
+    ]);
+  } catch (error) {
+    console.warn("像素字体暂时不可用，使用备用字体继续。", error);
+  } finally { clearTimeout(timeout); }
+}
 async function initialize() {
+  if (initializing || phase !== "loading") return;
+  initializing = true;
+  const retryButton = $("load-retry");
+  retryButton.disabled = true; $("load-error").hidden = true;
+  announce("正在加载生日照片，网络中断时会自动重试。");
   layout();
   try {
-    // 每次打开/刷新使用新的背景地址，同名 PNG 替换后不会沿用旧缓存。
-    const version = Date.now();
-    const photos = [GIFT_CONFIG.introPhoto, "./images/甜甜底图.png", "./images/底图1.png"]
-      .map(src => `${src}?v=${version}`);
-    document.querySelector(".scene-photo").src = photos[1];
-    $("final-photo").src = photos[2];
-    document.querySelector(".ambient").style.backgroundImage = `url("${photos[1]}")`;
-    $("opening-photo").style.backgroundImage = `url("${photos[0]}")`;
-    const paths = [...photos,
-      ...Object.values(GIFT_ASSETS).map(a => a.src)];
-    const images = await Promise.all(paths.map(src => new Promise((resolve, reject) => {
-      const image = new Image(); image.onload = () => resolve(image);
-      image.onerror = () => reject(new Error(`无法加载照片：${src}`)); image.src = src;
-    })));
+    const photos = [GIFT_CONFIG.introPhoto,
+      "./images/甜甜底图.webp?v=20261225-load1", "./images/底图1.webp?v=20261225-load1"];
+    const assets = Object.values(GIFT_ASSETS);
+    const [images] = await Promise.all([
+      loadImages([...photos, ...assets.map(a => a.src)]), waitForPixelFont()
+    ]);
+    // 重试成功后，画面直接复用已加载的地址，不再请求之前失败的地址。
     introPhoto = images[0];
-    await document.fonts.load('24px "Gift Pixel"', "医生足球科研 Round1");
-    await document.fonts.ready; begin();
+    document.querySelector(".scene-photo").src = images[1].src;
+    $("final-photo").src = images[2].src;
+    document.querySelector(".ambient").style.backgroundImage = `url("${images[1].src}")`;
+    $("opening-photo").style.backgroundImage = `url("${images[0].src}")`;
+    assets.forEach((asset, index) => { asset.src = images[index + 3].src; });
+    $("worn-hat").querySelector("img").src = GIFT_ASSETS.hat.src;
+    $("tiantian").querySelector("img").src = GIFT_ASSETS.tiantian.src;
+    begin();
   } catch (error) {
-    console.error(error); $("load-error").hidden = false;
-    announce("照片没有完整加载，请检查代码与照片文件夹的位置。");
+    console.warn(error); $("load-error").hidden = false;
+    announce("网络暂时不稳定，部分照片仍未加载。可以点继续加载，已成功的照片会保留。");
+  } finally {
+    initializing = false; retryButton.disabled = false;
   }
 }
+$("load-retry").addEventListener("click", initialize);
+addEventListener("online", () => { if (!$("load-error").hidden) initialize(); });
 initialize();

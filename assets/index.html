@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e8edf1">
   <title>For VV, always. · Happy 22nd Birthday</title>
-  <link rel="stylesheet" href="style.css?v=20261214-22">
+  <link rel="stylesheet" href="style.css?v=20261225-load1">
   <link rel="stylesheet" href="ritual.css?v=20261221-34">
   <link rel="stylesheet" href="archive.css?v=20261214-25">
   <link rel="stylesheet" href="collage.css?v=20261214-22">
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="wish-type.css?v=20261221-36">
   <link rel="stylesheet" href="booth-entrance.css?v=20261221-36">
   <link rel="stylesheet" href="story-update.css?v=20261223-44">
-  <script src="assets.js?v=20261214-22" defer></script>
+  <script src="assets.js?v=20261225-load1" defer></script>
   <script src="memories.js?v=20261214-22" defer></script>
   <script src="story.js?v=20261223-44" defer></script>
   <script src="embroidery.js?v=20261223-44" defer></script>
@@ -37,7 +37,7 @@
   <script src="photobooth.js?v=20261221-39" defer></script>
   <script src="letter-ribbon.js?v=20261223-44" defer></script>
   <script src="archive.js?v=20261223-44" defer></script>
-  <script src="main.js?v=20261223-44" defer></script>
+  <script src="main.js?v=20261225-load1" defer></script>
   <script src="wish-type.js?v=20261223-44" defer></script>
 </head>
 <body>
@@ -46,8 +46,8 @@
 
     <section id="scene" class="scene" aria-label="VV 的生日小游戏">
       <div id="world" class="world">
-        <img class="scene-photo" src="./images/甜甜底图.png" alt="蓝白条纹生日房间，右侧是甜甜">
-        <img id="final-photo" class="final-photo" src="./images/底图1.png" alt="蓝白条纹生日房间">
+        <img class="scene-photo" src="./images/甜甜底图.webp?v=20261225-load1" alt="蓝白条纹生日房间，右侧是甜甜">
+        <img id="final-photo" class="final-photo" src="./images/底图1.webp?v=20261225-load1" alt="蓝白条纹生日房间">
         <svg class="doodles" viewBox="0 0 2560 1440" fill="none" aria-hidden="true">
           <defs>
             <marker id="arrow-tip" viewBox="0 0 20 20" refX="16" refY="10" markerWidth="4" markerHeight="4" orient="auto">
@@ -494,9 +494,9 @@
 
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
     <div id="load-error" class="load-error" hidden role="alert">
-      <p>照片没有完整加载。</p>
-      <span>请把「代码」和「照片」保留在同一个 gift 文件夹中，再打开 index.html。</span>
-      <button type="button" onclick="location.reload()">重新加载</button>
+      <p>网络有些慢，还有照片在路上。</p>
+      <span>已自动尝试加载 3 次。网络恢复后可以继续，已经加载好的照片会保留。</span>
+      <button id="load-retry" type="button">继续加载</button>
     </div>
   </main>
 </body>
