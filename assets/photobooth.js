@@ -13,16 +13,20 @@ window.PhotoBooth = (() => {
     let shots = [], selected = [], printBlob = null, printUrl = null, printDate = null;
     let pendingDownload = false;
     const childhoodHead = new Image();
-    childhoodHead.src = new URL("booth-assets/childhood-head.png?v=20261221-39", document.baseURI).href;
-    const headReady = childhoodHead.decode().then(() => {
-      refreshPaper(); return true;
-    }, () => false);
+    let headReady = null;
+    function prepareHead() {
+      if (headReady) return headReady;
+      childhoodHead.src = new URL("booth-assets/childhood-head.png?v=20261221-39", document.baseURI).href;
+      headReady = childhoodHead.decode().then(() => {
+        refreshPaper(); return true;
+      }, () => { headReady = null; return false; });
+      return headReady;
+    }
 
     $("booth-heading").textContent = config.slogan;
     $("booth-note").textContent = config.note;
     BoothFilm.attach(root);
-    refreshPaper();
-    document.fonts?.ready.then(refreshPaper);
+    document.fonts?.ready.then(() => { if (active) refreshPaper(); });
 
     function fitGuide() {
       const frame = $("booth-camera-frame");
@@ -212,7 +216,7 @@ window.PhotoBooth = (() => {
       drawBirthday(greeting);
     }
     async function makePrint(token) {
-      if (!await headReady) throw new Error("header image");
+      if (!await prepareHead()) throw new Error("header image");
       if (!valid(token)) return false;
       await document.fonts?.ready;
       if (!valid(token)) return false;
@@ -377,6 +381,10 @@ window.PhotoBooth = (() => {
     }
     function enter() {
       active = true;
+      prepareHead(); refreshPaper();
+      document.fonts?.load('80px "Wish Swash"', "Sweet memory").then(() => {
+        if (active) refreshPaper();
+      }, () => {});
       if (printBlob && state === "complete") setState("complete", "生日快乐，VV。把今天的这张回忆收好吧。");
       else if (state === "choosing" && shots.length === 6) setState("choosing",
         selected.length === 4 ? "四张选好了，点「打印这四张」。" : "点右侧照片，填入左侧相纸。");

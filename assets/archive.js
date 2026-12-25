@@ -19,6 +19,7 @@ window.BirthdayArchive = (() => {
   let revision = 0, callbacks = null, state = "idle", selected = null;
   let busy = false, gesture = null, viewer = null, choiceSerial = 0;
   let travelStack = null;
+  let prepared = false;
   const travelPlaces = ["Shanghai", "Pintan", "Wenzhou"].map(id => config.places.find(place => place.id === id)).filter(Boolean);
   const valid = token => token === revision;
   const duration = ms => reduced.matches ? Math.min(ms, 130) : ms;
@@ -437,7 +438,7 @@ window.BirthdayArchive = (() => {
     cancelSleeveDrag();
     sleeveSlots.preset = sleeveSlots.visitor = null;
     sleeveSelection = null; sleeveMemoryId = selected?.id || null;
-    paintSleeves();
+    if (prepared) paintSleeves();
   }
   function prepareSleeves() {
     if (sleeveMemoryId !== selected?.id) { ribbon.reset(); resetSleeves(); }
@@ -764,6 +765,7 @@ window.BirthdayArchive = (() => {
   }
   function navigate(name, options = callbacks) {
     if (!["film", "heart", "travel", "booth"].includes(name)) return;
+    prepare();
     suspend(); callbacks = options;
     const needsChoice = name === "heart" && !selected;
     if (needsChoice) name = "film";
@@ -884,6 +886,7 @@ window.BirthdayArchive = (() => {
     }
   }
   function reset() {
+    prepared = false;
     cancelPending(); booth.reset(); selected = null;
     choiceProgress = { id: null, stage: "reason", flipped: false };
     choiceReasons.clear();
@@ -907,10 +910,19 @@ window.BirthdayArchive = (() => {
     root.dataset.travelMode = "places"; $("travel-folders").inert = false;
     $("travel-chapter").querySelector(".story-heading").inert = false;
     $("travel-chapter").style.overflow = ""; $("travel-chapter").scrollTop = 0;
+    travelStack?.pause();
+  }
+  function prepare() {
+    if (prepared) return;
+    prepared = true;
+    root.querySelectorAll("img[data-src]").forEach(image => {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    });
     buildFolders(); buildWall(); buildRoll();
   }
   async function start(options) {
-    reset(); callbacks = options; const token = revision;
+    reset(); prepare(); callbacks = options; const token = revision;
     // 对方读完纸条并点击继续后，再柔和翻开胶卷。
     if (!await delay(reduced.matches ? 100 : 250, token)) return;
     if (!await animate($("birthday-ritual"), [{ opacity: 1 }, { opacity: 0 }], 850, token)) return;
@@ -1000,5 +1012,5 @@ window.BirthdayArchive = (() => {
   addEventListener("resize", () => { if (root.dataset.view === "film") { stopPull(); positionRoll(); updatePull(reveal); } });
   const booth = PhotoBooth.mount($("booth-chapter"), { onState: setState, onAnnounce: announce });
   reset();
-  return { start, reset, suspend, navigate, back, previousLabel, next, nextInfo };
+  return { start, reset, prepare, suspend, navigate, back, previousLabel, next, nextInfo };
 })();

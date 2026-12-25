@@ -99,6 +99,10 @@ window.BirthdayRitual = (() => {
     return [anchorMemory, ...pool.slice(0, 21)].filter(Boolean);
   }
   function prepare() {
+    root.querySelectorAll("img[data-src]").forEach(image => {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    });
     if (prepared) return prepared.ready;
     const memories = sampleMemories();
     const images = memories.map(memory => {
@@ -590,13 +594,13 @@ window.BirthdayRitual = (() => {
       photo.style.visibility = "";
       photo.querySelector(".memory-photo-label").textContent = photo.dataset.caption || String(i + 1).padStart(2, "0");
     });
-    if (!prepared) prepare();
   }
   async function start(options = callbacks, { from = "cake", reuse = false, hold = false, note = false } = {}) {
     window.BirthdayArchive?.suspend();
     reset(); callbacks = options; compactMotion = reduced.matches;
     const token = revision;
-    // 第一章已预载好本轮的 22 张；重看本章会重新抽取。
+    // 换装开始后预载本轮的 22 张；直接跳转本章时也能按需准备。
+    prepare();
     if ((!reuse || selected.length !== 22) && !await fillMemories(token)) return;
     if (!valid(token)) return;
     root.hidden = false; root.inert = false; root.style.opacity = "0";
@@ -712,10 +716,10 @@ window.BirthdayRitual = (() => {
     const image = byId("cake-sticker-image"), drawing = byId("cake-sticker-drawing");
     image.addEventListener("load", () => { image.hidden = false; drawing.hidden = true; });
     image.addEventListener("error", () => { image.hidden = true; drawing.hidden = false; });
-    image.src = cakeSource;
+    image.dataset.src = cakeSource;
   }
   const litSource = window.GIFT_STORY?.ritual?.cakeStickerLit?.trim();
-  if (litSource) byId("cake-sticker-lit").src = litSource;
+  if (litSource) byId("cake-sticker-lit").dataset.src = litSource;
   childhoodHeads.forEach((head, index) => {
     head.addEventListener("pointerdown", event => {
       if (state !== "childhood-waiting" || childhoodGesture ||
@@ -809,6 +813,5 @@ window.BirthdayRitual = (() => {
     observer.observe(byId("ritual-visual"));
     observer.observe(root.querySelector(".ritual-caption"));
   }
-  prepare();
   return { start, reset, resize, prepare, next, nextInfo };
 })();

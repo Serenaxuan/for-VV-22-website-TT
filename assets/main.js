@@ -53,6 +53,10 @@ let sceneAssetsReady = false, openingStarted = false, pendingReveal = false;
 function later(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
 function setPhase(value) {
   phase = value; page.dataset.phase = value;
+  if (value === "playing") {
+    BirthdayRitual.prepare();
+    BirthdayArchive.prepare();
+  }
   if (value === "question") birthdayCheckpoint = captureGame();
   updateBackButton();
 }
@@ -1011,9 +1015,10 @@ async function initialize() {
       $("load-message").textContent = pendingReveal
         ? "雾气擦开了，等照片准备好就继续。" : "生日惊喜正在准备…";
     };
-    // 开场只等自己的照片和有上限的字体等待，其余素材随后加载。
+    // 字体在后台准备；开场只等自己的照片，其余素材随后加载。
     if (!openingStarted) {
-      const [photo] = await Promise.all([loadImage(photos[0]), waitForPixelFont()]);
+      void waitForPixelFont();
+      const photo = await loadImage(photos[0]);
       introPhoto = photo;
       $("opening-photo").style.backgroundImage = `url("${photo.src}")`;
       openingStarted = true;

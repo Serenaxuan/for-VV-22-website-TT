@@ -1,0 +1,23 @@
+/assets/gift-app.20261225-speed1.*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/zpix-core.20261225-speed1.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/*
+  Cache-Control: public, max-age=86400
+
+/assets/ritual-assets/*
+  Cache-Control: public, max-age=86400
+
+/assets/booth-assets/*
+  Cache-Control: public, max-age=86400
+
+/assets/decorations/*
+  Cache-Control: public, max-age=86400
+
+/assets/fonts/*
+  Cache-Control: public, max-age=86400
+
+/assets/zpix.woff2
+  Cache-Control: public, max-age=86400
