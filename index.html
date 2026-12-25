@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e8edf1">
   <title>For VV, always. · Happy 22nd Birthday</title>
-  <link rel="stylesheet" href="style.css?v=20261225-load1">
+  <link rel="stylesheet" href="style.css?v=20261225-load2">
+  <link rel="preload" href="./images/开场成年例图.webp?v=20261225-load1" as="image" fetchpriority="high">
   <link rel="stylesheet" href="ritual.css?v=20261221-34">
   <link rel="stylesheet" href="archive.css?v=20261214-25">
   <link rel="stylesheet" href="collage.css?v=20261214-22">
@@ -38,11 +39,11 @@
   <script src="photobooth.js?v=20261221-39" defer></script>
   <script src="letter-ribbon.js?v=20261223-44" defer></script>
   <script src="archive.js?v=20261223-44" defer></script>
-  <script src="main.js?v=20261225-load1" defer></script>
+  <script src="main.js?v=20261225-load2" defer></script>
   <script src="wish-type.js?v=20261223-44" defer></script>
 </head>
 <body>
-  <main id="page" class="page" data-phase="loading" data-step="0">
+  <main id="page" class="page" data-phase="loading" data-step="0" data-assets-ready="false">
     <div class="ambient" aria-hidden="true"></div>
 
     <section id="scene" class="scene" aria-label="VV 的生日小游戏">
@@ -493,6 +494,10 @@
       <footer class="viewer-footer"><button id="viewer-prev" type="button" aria-label="上一张旅行照片">←</button><span id="viewer-count"></span><button id="viewer-next" type="button" aria-label="下一张旅行照片">→</button></footer>
     </dialog>
 
+    <div id="load-progress" class="load-progress" role="status" aria-live="polite">
+      <p id="load-message">生日惊喜正在准备…</p>
+      <div><progress id="load-meter" max="13" value="0" aria-label="照片加载进度"></progress><span id="load-count">0 / 13</span></div>
+    </div>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
     <div id="load-error" class="load-error" hidden role="alert">
       <p>网络有些慢，还有照片在路上。</p>

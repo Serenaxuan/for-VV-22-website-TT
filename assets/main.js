@@ -48,6 +48,7 @@ let introPhoto = null, pixelRatio = 1, introStart = 0, introFrame = 0, celebrati
 let fogPointer = null, lastFogPoint = null, fogMoves = 0, wipeMarks = [];
 let formTimer = 0, formFrame = 0;
 let gameCheckpoints = [], birthdayCheckpoint = null;
+let sceneAssetsReady = false, openingStarted = false, pendingReveal = false;
 
 function later(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
 function setPhase(value) {
@@ -65,8 +66,9 @@ function updateBackButton() {
   for (const button of $("chapter-nav").querySelectorAll("button")) {
     if (button.dataset.chapterLink === active) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
-    button.disabled = phase === "loading";
+    button.disabled = !sceneAssetsReady;
   }
+  $("replay").disabled = !sceneAssetsReady;
 }
 function restoreGame(checkpoint, question = false) {
   if (!checkpoint) return;
@@ -100,7 +102,7 @@ function cancelMotion(preserveArchive = false) {
 }
 function setSpriteAsset(sprite, key) {
   sprite.asset = key;
-  if (phase !== "loading") sprite.element.querySelector("img").src = GIFT_ASSETS[key].src;
+  if (sceneAssetsReady) sprite.element.querySelector("img").src = GIFT_ASSETS[key].src;
 }
 function place(sprite) {
   Object.assign(sprite.element.style, {
@@ -804,6 +806,13 @@ fogSurface.addEventListener("keydown", event => {
 });
 function reveal() {
   if (!["ready", "wiping"].includes(phase)) return;
+  if (!sceneAssetsReady) {
+    pendingReveal = true;
+    $("load-message").textContent = "雾气擦开了，等照片准备好就继续。";
+    announce("雾气擦开了，剩余照片还在加载，准备好后会自动继续。");
+    return;
+  }
+  pendingReveal = false;
   const keyboardEntry = document.activeElement === fogSurface;
   setPhase("transitioning"); fogSurface.tabIndex = -1; fogSurface.inert = true;
   fogPointer = null; lastFogPoint = null;
@@ -815,6 +824,7 @@ function reveal() {
   }, reducedMotion.matches ? 100 : 1850);
 }
 function begin(focusInvitation = false, { invitation = false, preserveHistory = false, preserveArchive = false } = {}) {
+  pendingReveal = false;
   runId++; cancelMotion(preserveArchive); setPhase("intro");
   if (!preserveHistory) { gameCheckpoints = []; birthdayCheckpoint = null; }
   const scenePointer = activePointer, wipePointer = fogPointer;
@@ -865,7 +875,7 @@ function storyCallbacks() {
     onRitual: options => BirthdayRitual.start({ onPhase: setPhase, onAnnounce: announce }, options) };
 }
 function navigateChapter(name) {
-  if (phase === "loading") return;
+  if (!sceneAssetsReady) return;
   if (name === $("chapter-nav").querySelector('[aria-current="page"]')?.dataset.chapterLink) return;
   if (name === "dress") {
     begin(false, { invitation: true, preserveHistory: true, preserveArchive: true });
@@ -922,7 +932,7 @@ function requestImage(src) {
       if (error) { image.removeAttribute("src"); reject(error); }
       else resolve(image);
     };
-    const timeout = setTimeout(() => finish(new Error(`照片加载超时：${src}`)), 18000);
+    const timeout = setTimeout(() => finish(new Error(`照片加载超时：${src}`)), 60000);
     image.onload = () => finish();
     image.onerror = () => finish(new Error(`无法加载照片：${src}`));
     image.src = src;
@@ -933,7 +943,9 @@ function loadImage(src) {
   const pending = (async () => {
     for (let attempt = 0; attempt < 3; attempt++) {
       if (attempt) {
-        announce(`网络有些慢，正在自动重试照片（${attempt + 1}/3）。`);
+        const message = `网络有些慢，正在自动重试照片（${attempt + 1}/3）。`;
+        $("load-message").textContent = message;
+        announce(message);
         await pauseLoad(700 * attempt);
       }
       const count = imageAttempts.get(src) || 0;
@@ -949,14 +961,17 @@ function loadImage(src) {
   pending.catch(() => { if (imageLoads.get(src) === pending) imageLoads.delete(src); });
   return pending;
 }
-async function loadImages(paths) {
+async function loadImages(paths, onLoaded) {
   const images = new Array(paths.length), failures = [];
   let next = 0;
   // 限制同时下载的数量，避免弱网络上所有素材争抢带宽。
   await Promise.all(Array.from({ length: Math.min(3, paths.length) }, async () => {
     while (next < paths.length) {
       const index = next++;
-      try { images[index] = await loadImage(paths[index]); }
+      try {
+        images[index] = await loadImage(paths[index]);
+        onLoaded?.(paths[index]);
+      }
       catch (error) { failures.push(error); }
     }
   }));
@@ -976,29 +991,49 @@ async function waitForPixelFont() {
   } finally { clearTimeout(timeout); }
 }
 async function initialize() {
-  if (initializing || phase !== "loading") return;
+  if (initializing || sceneAssetsReady) return;
   initializing = true;
   const retryButton = $("load-retry");
   retryButton.disabled = true; $("load-error").hidden = true;
+  $("load-progress").hidden = false;
+  $("load-message").textContent = "生日惊喜正在准备…";
   announce("正在加载生日照片，网络中断时会自动重试。");
   layout();
   try {
     const photos = [GIFT_CONFIG.introPhoto,
       "./images/甜甜底图.webp?v=20261225-load1", "./images/底图1.webp?v=20261225-load1"];
     const assets = Object.values(GIFT_ASSETS);
-    const [images] = await Promise.all([
-      loadImages([...photos, ...assets.map(a => a.src)]), waitForPixelFont()
-    ]);
+    const paths = [...photos, ...assets.map(a => a.src)], loaded = new Set();
+    const onLoaded = src => {
+      loaded.add(src);
+      $("load-meter").max = paths.length; $("load-meter").value = loaded.size;
+      $("load-count").textContent = `${loaded.size} / ${paths.length}`;
+      $("load-message").textContent = pendingReveal
+        ? "雾气擦开了，等照片准备好就继续。" : "生日惊喜正在准备…";
+    };
+    // 开场只等自己的照片和有上限的字体等待，其余素材随后加载。
+    if (!openingStarted) {
+      const [photo] = await Promise.all([loadImage(photos[0]), waitForPixelFont()]);
+      introPhoto = photo;
+      $("opening-photo").style.backgroundImage = `url("${photo.src}")`;
+      openingStarted = true;
+      begin();
+    }
+    onLoaded(photos[0]);
+    const images = await loadImages(paths, onLoaded);
     // 重试成功后，画面直接复用已加载的地址，不再请求之前失败的地址。
-    introPhoto = images[0];
     document.querySelector(".scene-photo").src = images[1].src;
     $("final-photo").src = images[2].src;
     document.querySelector(".ambient").style.backgroundImage = `url("${images[1].src}")`;
     $("opening-photo").style.backgroundImage = `url("${images[0].src}")`;
     assets.forEach((asset, index) => { asset.src = images[index + 3].src; });
+    sceneAssetsReady = true; page.dataset.assetsReady = "true";
+    Object.values(sprites).forEach(sprite => setSpriteAsset(sprite, sprite.asset));
     $("worn-hat").querySelector("img").src = GIFT_ASSETS.hat.src;
     $("tiantian").querySelector("img").src = GIFT_ASSETS.tiantian.src;
-    begin();
+    $("load-progress").hidden = true;
+    updateBackButton();
+    if (pendingReveal) reveal();
   } catch (error) {
     console.warn(error); $("load-error").hidden = false;
     announce("网络暂时不稳定，部分照片仍未加载。可以点继续加载，已成功的照片会保留。");
